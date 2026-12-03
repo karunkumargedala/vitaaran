@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stitch House | Venkata Lakshmi Bespoke Ladies Tailoring — Gokavaram</title>
+  <meta name="description" content="Stitch House by Master Tailor Venkata Lakshmi (29+ years) in Drivers Colony, Gokavaram. Maggam & bridal blouses, salwar suits, lehengas, saree fall and alterations. Open 7 days." />
+  <meta name="theme-color" content="#5C1628" />
+  <link rel="canonical" href="https://karunkumargedala.github.io/stitch-house-/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235C1628'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Georgia,serif' font-weight='700' fill='%23C59B3B' text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Stitch House" />
+  <meta property="og:title" content="Stitch House | Bespoke Ladies Tailoring, Gokavaram" />
+  <meta property="og:description" content="Stitch House by Master Tailor Venkata Lakshmi (29+ years) in Drivers Colony, Gokavaram. Maggam & bridal blouses, salwar suits, lehengas, saree fall and alterations. Open 7 days." />
+  <meta property="og:url" content="https://karunkumargedala.github.io/stitch-house-/" />
+  <meta property="og:image" content="https://karunkumargedala.github.io/stitch-house-/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LocalBusiness","name":"Stitch House","description":"Bespoke ladies tailoring by Master Tailor Venkata Lakshmi: blouses, Maggam and bridal work, salwar suits, lehengas, saree fall and alterations.","url":"https://karunkumargedala.github.io/stitch-house-/","telephone":"+919959212463","foundingDate":"1997","founder":{"@type":"Person","name":"Venkata Lakshmi"},"image":"https://karunkumargedala.github.io/stitch-house-/og-image.png","hasMap":"https://maps.app.goo.gl/wadoD1R3kyJR1ezt7","address":{"@type":"PostalAddress","streetAddress":"Drivers Colony","addressLocality":"Gokavaram","addressRegion":"Andhra Pradesh","postalCode":"533286","addressCountry":"IN"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:30","closes":"18:00"}]}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script defer src="firebase-config.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            silk: {
+              ivory: '#FAF6F0',
+              cream: '#F3ECE1',
+              sand: '#E8DDD0',
+              maroon: '#5C1628',
+              deep: '#3D0D1A',
+              wine: '#7A2037',
+              gold: '#C59B3B',
+              goldLight: '#E5C675',
+              ink: '#231719',
+              muted: '#665558'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Telugu"', 'sans-serif'],
+            telugu: ['"Noto Sans Telugu"', '"Plus Jakarta Sans"', 'sans-serif']
+          },
+          boxShadow: {
+            boutique: '0 14px 40px -12px rgba(92, 22, 40, 0.14)',
+            card: '0 6px 24px -6px rgba(35, 23, 25, 0.08)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #231719;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif;
+    }
+    .gold-shimmer {
+      background: linear-gradient(135deg, #C59B3B 0%, #E5C675 50%, #B48828 100%);
+    }
+    .silk-hero-bg {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(197, 155, 59, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(122, 32, 55, 0.35) 0%, transparent 50%),
+        linear-gradient(145deg, #3D0D1A 0%, #5C1628 55%, #4A1020 100%);
+    }
+    .zari-border {
+      border: 1px solid rgba(197, 155, 59, 0.35);
+    }
+    .pulse-ring {
+      animation: pulseRing 2.2s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(197, 155, 59, 0.65); }
+      70% { box-shadow: 0 0 0 11px rgba(197, 155, 59, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(197, 155, 59, 0); }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #slipCaptureArea, #slipCaptureArea * { visibility: visible; }
+      #slipCaptureArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-silk-maroon selection:text-silk-ivory">
+
+  <!-- Top Heritage & Timing Bar -->
+  <div class="bg-silk-deep text-silk-ivory/95 text-xs py-2 px-4 border-b border-silk-gold/30">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span data-i18n="topHours">Open All 7 Days: 9:30 AM – 6:00 PM • Drivers Colony, Gokavaram</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="tel:+919959212463" class="hover:text-silk-goldLight transition font-medium">📞 +91 99592 12463</a>
+        <div class="inline-flex rounded-full bg-white/10 p-0.5 border border-silk-gold/40">
+          <button id="langEnBtn" onclick="setLanguage('en')" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition bg-silk-gold text-silk-deep">English</button>
+          <button id="langTeBtn" onclick="setLanguage('te')" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition text-silk-ivory hover:text-silk-goldLight">తెలుగు</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-silk-ivory/95 backdrop-blur-md border-b border-silk-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-silk-maroon border border-silk-gold/60 flex items-center justify-center text-silk-gold font-serif text-xl font-bold shadow-sm">
+          SH
+        </div>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-silk-maroon block leading-none">Stitch House</span>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-silk-muted font-medium" data-i18n="brandSub">By Venkata Lakshmi</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-silk-ink/85">
+        <a href="#services" class="hover:text-silk-maroon transition" data-i18n="navServices">Services & Tariff</a>
+        <a href="#estimator" class="hover:text-silk-maroon transition" data-i18n="navEstimator">Price Estimator</a>
+        <a href="#fit-guide" class="hover:text-silk-maroon transition" data-i18n="navFit">Fit Guide</a>
+        <a href="#order-status" class="hover:text-silk-maroon transition" data-i18n="navTrack">Track Order</a>
+        <a href="#location" class="hover:text-silk-maroon transition" data-i18n="navLocation">Location & Hours</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#estimator" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-silk-maroon text-silk-ivory text-xs sm:text-sm font-semibold hover:bg-silk-wine transition shadow-sm" data-i18n="navBook">
+          Get Estimate Slip
+        </a>
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden p-2 rounded-lg border border-silk-sand text-silk-maroon hover:bg-silk-cream">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-silk-ivory border-b border-silk-sand px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#services" onclick="toggleMobileMenu()" class="block py-1.5 text-silk-ink hover:text-silk-maroon" data-i18n="navServices">Services & Tariff</a>
+      <a href="#estimator" onclick="toggleMobileMenu()" class="block py-1.5 text-silk-ink hover:text-silk-maroon" data-i18n="navEstimator">Price Estimator</a>
+      <a href="#fit-guide" onclick="toggleMobileMenu()" class="block py-1.5 text-silk-ink hover:text-silk-maroon" data-i18n="navFit">Fit Guide</a>
+      <a href="#order-status" onclick="toggleMobileMenu()" class="block py-1.5 text-silk-ink hover:text-silk-maroon" data-i18n="navTrack">Track Order</a>
+      <a href="#location" onclick="toggleMobileMenu()" class="block py-1.5 text-silk-ink hover:text-silk-maroon" data-i18n="navLocation">Location & Hours</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="silk-hero-bg text-silk-ivory relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-silk-gold/40 text-silk-goldLight text-xs font-semibold tracking-wide">
+          <span>✦</span>
+          <span data-i18n="heroBadge">29 Years of Master Tailoring Craftsmanship • Est. 1997</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight">
+          <span data-i18n="heroTitle1">Elegance in</span>
+          <span class="text-silk-goldLight italic" data-i18n="heroTitle2">Every Stitch.</span>
+        </h1>
+
+        <p class="text-silk-ivory/85 text-base sm:text-lg max-w-xl leading-relaxed" data-i18n="heroDesc">
+          Bespoke ladies tailoring by Master Tailor <strong>Venkata Lakshmi</strong> in Drivers Colony, Gokavaram. From everyday cotton blouses to intricate bridal Maggam work, custom lehengas, and salwar suits—tailored to your exact silhouette in 3 days.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="#estimator" class="px-6 py-3.5 rounded-full gold-shimmer text-silk-deep font-bold text-sm shadow-lg hover:brightness-105 transition flex items-center gap-2">
+            <span data-i18n="heroCta1">Calculate Price & Generate Slip</span>
+            <span>→</span>
+          </a>
+          <a href="https://wa.me/919959212463?text=Namaste%20Venkata%20Lakshmi%20Garu!%20I%20would%20like%20to%20enquire%20about%20stitching%20at%20Stitch%20House." target="_blank" rel="noopener" class="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-silk-gold/50 text-silk-ivory font-semibold text-sm transition flex items-center gap-2">
+            <span>💬</span>
+            <span data-i18n="heroCta2">WhatsApp Venkata Lakshmi Garu</span>
+          </a>
+        </div>
+
+        <!-- Trust Highlights -->
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/15 max-w-lg">
+          <div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-silk-goldLight">29+</div>
+            <div class="text-xs text-silk-ivory/75" data-i18n="statExp">Years Experience</div>
+          </div>
+          <div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-silk-goldLight">3 Days</div>
+            <div class="text-xs text-silk-ivory/75" data-i18n="statStd">Standard Delivery</div>
+          </div>
+          <div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-silk-goldLight">24 Hrs</div>
+            <div class="text-xs text-silk-ivory/75" data-i18n="statExpDel">Urgent Stitching</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Master Tailor Atelier Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-silk-ivory text-silk-ink rounded-2xl p-6 sm:p-7 zari-border shadow-boutique relative">
+          <div class="flex items-center justify-between border-b border-silk-sand pb-4 mb-4">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-silk-maroon font-bold" data-i18n="cardLabel">Master Tailor & Founder</span>
+              <h2 class="font-serif text-2xl font-bold text-silk-ink mt-0.5">Venkata Lakshmi</h2>
+            </div>
+            <div class="w-12 h-12 rounded-full bg-silk-maroon/10 border border-silk-gold flex items-center justify-center text-2xl">
+              🪡
+            </div>
+          </div>
+
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2.5">
+              <span class="text-silk-maroon font-bold mt-0.5">✓</span>
+              <span data-i18n="cardPoint1"><strong>Zero-Pucker Armhole & Neckline Fit:</strong> Precision cutting refined over 29 years of tailoring.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-silk-maroon font-bold mt-0.5">✓</span>
+              <span data-i18n="cardPoint2"><strong>24-Hour Express Stitching:</strong> Urgent function or wedding blouse delivery (+₹50 to ₹250).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-silk-maroon font-bold mt-0.5">✓</span>
+              <span data-i18n="cardPoint3"><strong>Paid Doorstep Visit Available:</strong> Convenient home measurement & pickup service in Gokavaram.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-silk-maroon font-bold mt-0.5">✓</span>
+              <span data-i18n="cardPoint4"><strong>All 7 Days Open:</strong> Visit anytime between 9:30 AM and 6:00 PM at Drivers Colony.</span>
+            </li>
+          </ul>
+
+          <div class="mt-5 pt-4 border-t border-silk-sand flex items-center justify-between gap-3">
+            <div class="text-xs text-silk-muted">
+              <span class="block font-semibold text-silk-ink">Drivers Colony, Gokavaram</span>
+              <span>PIN: 533286</span>
+            </div>
+            <a href="https://maps.app.goo.gl/wadoD1R3kyJR1ezt7?g_st=ac" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg bg-silk-cream hover:bg-silk-sand text-silk-maroon text-xs font-bold border border-silk-gold/40 transition">
+              📍 <span data-i18n="openMaps">Google Maps</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Transparent Tariff Section -->
+  <section id="services" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs uppercase tracking-[0.2em] text-silk-maroon font-bold" data-i18n="secServicesTag">Transparent Stitching Tariff</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-silk-ink mt-1" data-i18n="secServicesTitle">Bespoke Services & Starting Prices</h2>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="flex flex-wrap gap-2" id="categoryFilters">
+        <button onclick="filterServices('all', this)" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-silk-maroon text-silk-ivory transition" data-i18n="catAll">All Services</button>
+        <button onclick="filterServices('blouse', this)" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-silk-cream text-silk-ink hover:bg-silk-sand transition" data-i18n="catBlouse">Blouses</button>
+        <button onclick="filterServices('ethnic', this)" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-silk-cream text-silk-ink hover:bg-silk-sand transition" data-i18n="catEthnic">Suits & Lehengas</button>
+        <button onclick="filterServices('saree', this)" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-silk-cream text-silk-ink hover:bg-silk-sand transition" data-i18n="catSaree">Saree, Kids & Alterations</button>
+      </div>
+    </div>
+
+    <!-- Lining Cloth Policy Banner -->
+    <div class="mb-8 p-4 rounded-xl bg-amber-50/90 border border-silk-gold/60 flex items-start sm:items-center gap-3 text-sm">
+      <span class="text-xl">🧵</span>
+      <p class="text-silk-ink/90" data-i18n="liningNotice">
+        <strong>Lining Cloth Policy:</strong> For Lining Blouses (₹240), customers may bring their own matching lining cloth. If you do not bring lining cloth, Stitch House will provide quality cotton lining at an additional fabric charge (₹80/blouse).
+      </p>
+    </div>
+
+    <!-- Service Cards Grid -->
+    <div id="servicesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </section>
+
+  <!-- Interactive Price Estimator & Customer Slip Generator -->
+  <section id="estimator" class="py-16 sm:py-20 bg-silk-cream/80 border-y border-silk-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs uppercase tracking-[0.2em] text-silk-maroon font-bold" data-i18n="estTag">Instant Estimate & Digital Slip</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-silk-ink mt-1" data-i18n="estTitle">Stitching Price Estimator</h2>
+        <p class="text-sm sm:text-base text-silk-muted mt-2" data-i18n="estSub">
+          Select your garment, lining preference, and delivery speed to generate a formal Stitch House Estimate Slip that you can download as PNG/JPG and send directly to Venkata Lakshmi Garu on WhatsApp.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Form Controls -->
+        <div class="lg:col-span-7 bg-silk-ivory rounded-2xl p-6 sm:p-8 zari-border shadow-card space-y-6">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-silk-muted mb-1.5" data-i18n="lblCustName">Your Name *</label>
+              <input id="custName" type="text" placeholder="e.g., Bhavani / Sravani" oninput="updateLiveSummary()" class="w-full px-3.5 py-2.5 rounded-xl border border-silk-sand bg-white text-sm focus:outline-none focus:border-silk-maroon" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-silk-muted mb-1.5" data-i18n="lblCustPhone">Your Mobile Number (Optional)</label>
+              <input id="custPhone" type="tel" placeholder="e.g., 98765 43210" oninput="updateLiveSummary()" class="w-full px-3.5 py-2.5 rounded-xl border border-silk-sand bg-white text-sm focus:outline-none focus:border-silk-maroon" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-silk-muted mb-1.5" data-i18n="lblGarment">Select Garment / Service</label>
+              <select id="garmentSelect" onchange="handleGarmentChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-silk-sand bg-white text-sm font-medium focus:outline-none focus:border-silk-maroon">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-silk-muted mb-1.5" data-i18n="lblQty">Quantity</label>
+              <div class="flex items-center border border-silk-sand bg-white rounded-xl overflow-hidden">
+                <button type="button" onclick="adjustQty(-1)" class="px-3.5 py-2.5 text-silk-maroon font-bold hover:bg-silk-cream">−</button>
+                <input id="garmentQty" type="number" min="1" max="20" value="1" onchange="updateLiveSummary()" class="w-full text-center text-sm font-bold focus:outline-none" />
+                <button type="button" onclick="adjustQty(1)" class="px-3.5 py-2.5 text-silk-maroon font-bold hover:bg-silk-cream">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lining Fabric Source Box -->
+          <div id="liningBox" class="p-4 rounded-xl bg-silk-cream/90 border border-silk-gold/50 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-silk-maroon" data-i18n="lblLiningSource">Lining Cloth Arrangement</label>
+              <span class="text-[11px] font-semibold text-silk-muted" data-i18n="liningHint">Required for Lining Stitching</span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+              <label class="flex items-start gap-2.5 p-3 rounded-xl border border-silk-sand bg-white cursor-pointer hover:border-silk-maroon transition">
+                <input type="radio" name="liningSource" value="customer" checked onchange="updateLiveSummary()" class="mt-1 accent-[#5C1628]" />
+                <div class="text-xs">
+                  <span class="font-bold text-silk-ink block" data-i18n="optCustLining">I will provide Lining Cloth</span>
+                  <span class="text-silk-muted" data-i18n="optCustLiningSub">No extra fabric charge (+₹0)</span>
+                </div>
+              </label>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl border border-silk-sand bg-white cursor-pointer hover:border-silk-maroon transition">
+                <input type="radio" name="liningSource" value="studio" onchange="updateLiveSummary()" class="mt-1 accent-[#5C1628]" />
+                <div class="text-xs">
+                  <span class="font-bold text-silk-ink block" data-i18n="optStudioLining">Stitch House provides Lining</span>
+                  <span class="text-silk-maroon font-semibold" data-i18n="optStudioLiningSub">Cotton lining cloth (+₹80 / piece)</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Add-ons -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-silk-muted mb-2" data-i18n="lblAddons">Optional Finishing & Services</label>
+            <div class="grid sm:grid-cols-2 gap-2.5 text-xs">
+              <label class="flex items-center justify-between p-3 rounded-xl border border-silk-sand bg-white cursor-pointer hover:border-silk-maroon">
+                <span class="flex items-center gap-2">
+                  <input id="addonCups" type="checkbox" onchange="updateLiveSummary()" class="accent-[#5C1628]" />
+                  <span class="font-medium" data-i18n="addonCups">Padded Cups / Princess Cut</span>
+                </span>
+                <span class="font-bold text-silk-maroon">+₹60</span>
+              </label>
+              <label class="flex items-center justify-between p-3 rounded-xl border border-silk-sand bg-white cursor-pointer hover:border-silk-maroon">
+                <span class="flex items-center gap-2">
+                  <input id="addonLatkans" type="checkbox" onchange="updateLiveSummary()" class="accent-[#5C1628]" />
+                  <span class="font-medium" data-i18n="addonLatkans">Designer Piping & Latkans</span>
+                </span>
+                <span class="font-bold text-silk-maroon">+₹50</span>
+              </label>
+              <label class="flex items-center justify-between p-3 rounded-xl border border-silk-sand bg-white cursor-pointer hover:border-silk-maroon sm:col-span-2">
+                <span class="flex items-center gap-2">
+                  <input id="addonDoorstep" type="checkbox" onchange="updateLiveSummary()" class="accent-[#5C1628]" />
+                  <span class="font-medium" data-i18n="addonDoorstep">Paid Doorstep Measurement / Pickup (Gokavaram)</span>
+                </span>
+                <span class="font-bold text-silk-maroon">+₹50</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Delivery Speed -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-silk-muted mb-2" data-i18n="lblDelivery">Delivery Timeline</label>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+              <label class="flex items-start gap-2.5 p-3 rounded-xl border border-silk-sand bg-white cursor-pointer hover:border-silk-maroon">
+                <input type="radio" name="deliverySpeed" value="standard" checked onchange="updateLiveSummary()" class="mt-1 accent-[#5C1628]" />
+                <div class="text-xs">
+                  <span class="font-bold text-silk-ink block" data-i18n="delStd">Standard Delivery (3 Days)</span>
+                  <span class="text-silk-muted" data-i18n="delStdSub">Regular queue • +₹0</span>
+                </div>
+              </label>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl border border-silk-sand bg-white cursor-pointer hover:border-silk-maroon">
+                <input type="radio" name="deliverySpeed" value="urgent" onchange="updateLiveSummary()" class="mt-1 accent-[#5C1628]" />
+                <div class="text-xs">
+                  <span class="font-bold text-silk-maroon block" data-i18n="delUrgent">Urgent Express (Within 24 Hours)</span>
+                  <span class="text-silk-muted" data-i18n="delUrgentSub">+₹150 (or +₹250 for Bridal/Maggam)</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-silk-muted mb-1.5" data-i18n="lblNotes">Neck Design / Measurement Notes (Optional)</label>
+            <input id="custNotes" type="text" placeholder="e.g., Boat neck, elbow sleeves, or bringing sample blouse" oninput="updateLiveSummary()" class="w-full px-3.5 py-2.5 rounded-xl border border-silk-sand bg-white text-sm focus:outline-none focus:border-silk-maroon" />
+          </div>
+        </div>
+
+        <!-- Right Live Calculation Card & Generate Slip Button -->
+        <div class="lg:col-span-5 bg-silk-maroon text-silk-ivory rounded-2xl p-6 sm:p-8 shadow-boutique border border-silk-gold/40 sticky top-24">
+          <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-5">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-silk-goldLight font-bold" data-i18n="sumTag">Live Estimate Preview</span>
+              <h3 class="font-serif text-2xl font-bold mt-0.5" data-i18n="sumTitle">Stitch House Summary</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-white/10 text-silk-goldLight text-xs font-bold" id="liveEstDays">3 Days</span>
+          </div>
+
+          <div id="liveBreakdown" class="space-y-3 text-sm border-b border-white/15 pb-5 mb-5">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="flex items-baseline justify-between mb-6">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-silk-ivory/75 block" data-i18n="sumTotalLbl">Estimated Total</span>
+              <span class="text-[11px] text-silk-goldLight" data-i18n="sumNote">Final price confirmed upon cloth check</span>
+            </div>
+            <div class="font-serif text-4xl font-bold text-silk-goldLight" id="liveTotalDisplay">₹240</div>
+          </div>
+
+          <button type="button" onclick="openEstimateSlip()" class="w-full py-3.5 px-5 rounded-xl gold-shimmer text-silk-deep font-bold text-sm sm:text-base shadow-lg hover:brightness-105 transition flex items-center justify-center gap-2">
+            <span>🧾</span>
+            <span data-i18n="btnGenSlip">Generate Estimate Slip & Review</span>
+          </button>
+
+          <p class="text-[11px] text-center text-silk-ivory/75 mt-3" data-i18n="btnGenHint">
+            Generates an itemized invoice slip you can save as PNG/JPG and send directly to Venkata Lakshmi Garu on WhatsApp.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Fit & Measurement Guide -->
+  <section id="reviews" class="hidden py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-silk-maroon text-center mb-8" data-i18n="revTitle">What Our Customers Say</h2>
+    <div id="reviewsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <div class="text-center mt-6"><a id="googleReviewBtn" href="#" target="_blank" rel="noopener" class="hidden inline-block px-5 py-2.5 rounded-xl bg-silk-maroon text-silk-ivory text-sm font-bold" data-i18n="revGoogleBtn">Review us on Google</a></div>
+  </section>
+
+  <section id="order-status" class="py-16 sm:py-20 bg-silk-cream/80 border-y border-silk-sand">
+    <div class="max-w-xl mx-auto px-4 sm:px-6 text-center">
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-silk-maroon mb-2" data-i18n="trkTitle">Track Your Order</h2>
+      <p class="text-sm text-silk-muted mb-5" data-i18n="trkSub">Enter the slip number from your estimate (e.g., SH-20261128-143205).</p>
+      <input id="trkInput" type="text" autocomplete="off" placeholder="SH-20261128-143205" class="w-full px-3.5 py-3 rounded-xl border border-silk-sand bg-white text-sm text-center font-mono uppercase focus:outline-none focus:border-silk-maroon" />
+      <div class="grid grid-cols-2 gap-2 mt-3">
+        <button id="trkCheckBtn" type="button" onclick="trackOrder()" class="py-3 rounded-xl bg-silk-maroon text-silk-ivory font-bold text-sm" data-i18n="trkBtn">Check Status</button>
+        <a id="trkWaBtn" href="#" target="_blank" rel="noopener" class="py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center" data-i18n="trkWaBtn">Ask on WhatsApp</a>
+      </div>
+      <div id="trkResult" class="mt-4 text-sm font-semibold rounded-xl bg-white border border-silk-sand p-4 hidden" role="status"></div>
+    </div>
+  </section>
+
+  <section id="gallery" class="hidden py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-silk-maroon text-center mb-8" data-i18n="galleryTitle">Our Recent Work</h2>
+    <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+  </section>
+
+  <section id="fit-guide" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs uppercase tracking-[0.2em] text-silk-maroon font-bold" data-i18n="fitTag">Precision Fitting</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-silk-ink mt-1" data-i18n="fitTitle">How We Ensure Your Perfect Fit</h2>
+      <p class="text-sm sm:text-base text-silk-muted mt-2" data-i18n="fitSub">
+        No need to worry if you do not know your measurements—simply bring a well-fitting sample blouse/kurti, or tap any measurement point below to see how Venkata Lakshmi Garu takes your fit.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-8 items-center">
+      <!-- Interactive Point Selector -->
+      <div class="md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3" id="fitPointsList">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Active Measurement Detail Card -->
+      <div class="md:col-span-6 bg-silk-ivory rounded-2xl p-6 sm:p-8 zari-border shadow-card">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-silk-maroon/10 text-silk-maroon text-xs font-bold mb-4">
+          <span id="fitActiveNum">01</span>
+          <span data-i18n="fitBadge">Tailor Fit Check</span>
+        </div>
+        <h3 id="fitActiveTitle" class="font-serif text-2xl sm:text-3xl font-bold text-silk-ink mb-3">Shoulder & Neck Drop</h3>
+        <p id="fitActiveDesc" class="text-sm sm:text-base text-silk-muted leading-relaxed mb-6">
+          Measured across the shoulder bone so straps never slip off—even on deep back-neck or bridal Maggam blouses.
+        </p>
+
+        <div class="p-4 rounded-xl bg-silk-cream border border-silk-sand flex items-center gap-3.5">
+          <span class="text-2xl">👚</span>
+          <div class="text-xs sm:text-sm">
+            <strong class="text-silk-ink block" data-i18n="sampleTipTitle">Easiest Option: Send a Sample Garment</strong>
+            <span class="text-silk-muted" data-i18n="sampleTipDesc">Bring one favorite blouse or Punjabi dress that fits you well—we replicate the exact comfort and darts.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location, Timings & Footer -->
+  <section id="qr" class="py-14 bg-silk-ivory border-t border-silk-sand">
+    <style>.qr-box canvas,.qr-box img{width:160px!important;height:160px!important}</style>
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-silk-maroon mb-1" data-i18n="qrTitle">Scan &amp; Share</h2>
+      <p class="text-sm text-silk-muted mb-6" data-i18n="qrSub">Scan to open our website or chat with us on WhatsApp.</p>
+      <div class="flex flex-wrap justify-center gap-8">
+        <div><div id="qrSite" class="qr-box inline-block p-3 bg-white rounded-xl border border-silk-sand"></div><p class="text-xs font-bold mt-2" data-i18n="qrSiteLbl">Our Website</p><button type="button" onclick="downloadQR('qrSite','StitchHouse-Website-QR.png')" class="text-xs text-silk-maroon font-semibold underline mt-1" data-i18n="qrDownload">Download QR</button></div>
+        <div><div id="qrWa" class="qr-box inline-block p-3 bg-white rounded-xl border border-silk-sand"></div><p class="text-xs font-bold mt-2" data-i18n="qrWaLbl">WhatsApp Chat</p><button type="button" onclick="downloadQR('qrWa','StitchHouse-WhatsApp-QR.png')" class="text-xs text-silk-maroon font-semibold underline mt-1" data-i18n="qrDownload">Download QR</button></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="location" class="bg-silk-deep text-silk-ivory pt-16 pb-10 border-t border-silk-gold/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-12 gap-8 pb-12 border-b border-white/15">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-silk-maroon border border-silk-gold flex items-center justify-center text-silk-gold font-serif text-2xl font-bold">
+              SH
+            </div>
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-silk-ivory">Stitch House</h3>
+              <p class="text-xs text-silk-goldLight tracking-wider uppercase" data-i18n="footerTagline">Elegance in Every Stitch • By Venkata Lakshmi</p>
+            </div>
+          </div>
+          <p class="text-sm text-silk-ivory/80 leading-relaxed" data-i18n="footerAbout">
+            Trusted by families in Gokavaram for 29 years. Specializing in Plain & Lining Blouses, Bridal Maggam Work, Punjabi Suits, Anarkalis, Lehengas, Saree Fall & Pico, and precision alterations.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="https://wa.me/919959212463?text=Namaste%20Venkata%20Lakshmi%20Garu!%20I%20would%20like%20to%20enquire%20about%20stitching%20at%20Stitch%20House." target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+              💬 WhatsApp: +91 99592 12463
+            </a>
+            <a href="tel:+919959212463" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-silk-gold/40 text-silk-ivory text-xs font-bold transition">
+              📞 Call Studio
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-4 space-y-3 text-sm">
+          <h4 class="font-serif text-xl font-bold text-silk-goldLight" data-i18n="footerAddrHead">Studio Address</h4>
+          <p class="text-silk-ivory/85 leading-relaxed">
+            <strong>Stitch House</strong><br />
+            Drivers Colony, Gokavaram<br />
+            Andhra Pradesh — 533286
+          </p>
+          <a href="https://maps.app.goo.gl/wadoD1R3kyJR1ezt7?g_st=ac" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-silk-goldLight hover:underline font-semibold text-xs pt-1">
+            <span>📍 Open Exact Location in Google Maps</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div class="md:col-span-3 space-y-3 text-sm">
+          <h4 class="font-serif text-xl font-bold text-silk-goldLight" data-i18n="footerHoursHead">Working Hours</h4>
+          <ul class="space-y-1.5 text-silk-ivory/85 text-xs sm:text-sm">
+            <li class="flex justify-between">
+              <span data-i18n="daysAll">Monday – Sunday:</span>
+              <span class="font-semibold text-silk-goldLight">9:30 AM – 6:00 PM</span>
+            </li>
+            <li class="text-emerald-300 text-xs font-medium pt-1" data-i18n="openAllBadge">✓ Open All 7 Days (No Weekly Off)</li>
+            <li class="text-silk-ivory/75 text-xs pt-1" data-i18n="doorstepNote">✓ Paid Doorstep Visit available in Gokavaram</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-silk-ivory/65">
+        <span>© 2026 Stitch House • Master Tailor Venkata Lakshmi. All rights reserved.</span>
+        <span id="visitorBox" class="hidden"><span aria-hidden="true">👁</span> <strong id="visitorCount"></strong> <span data-i18n="visitorsLbl">visitors</span></span>
+        <span>Drivers Colony, Gokavaram • 533286</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Direct WhatsApp Button -->
+  <a href="https://wa.me/919959212463?text=Namaste%20Venkata%20Lakshmi%20Garu!%20I%20would%20like%20to%20enquire%20about%20stitching%20at%20Stitch%20House." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl flex items-center justify-center text-2xl pulse-ring transition">
+    💬
+  </a>
+
+  <!-- ESTIMATE SLIP / INVOICE PREVIEW MODAL -->
+  <div id="slipModal" role="dialog" aria-modal="true" aria-label="Estimate slip" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white text-silk-ink w-full max-w-lg rounded-2xl shadow-2xl border-2 border-silk-gold overflow-hidden my-auto relative">
+
+      <!-- Close Button -->
+      <button id="closeSlipBtn" aria-label="Close" onclick="closeEstimateSlip()" class="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-black/25 hover:bg-black/40 text-white flex items-center justify-center text-sm font-bold">✕</button>
+
+      <!-- Capturable Clean Receipt Card (Exported to PNG/JPG) -->
+      <div id="slipCaptureArea" class="bg-white">
+        <!-- Receipt Header -->
+        <div class="bg-silk-maroon text-silk-ivory p-5 sm:p-6">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-silk-deep border border-silk-gold flex items-center justify-center text-silk-gold font-serif text-xl font-bold shrink-0">
+              SH
+            </div>
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.2em] text-silk-goldLight font-bold block" data-i18n="slipBadge">Customer Estimate Slip</span>
+              <h3 class="font-serif text-2xl font-bold leading-tight">Stitch House</h3>
+              <p class="text-xs text-silk-ivory/85">Master Tailor: Venkata Lakshmi • Drivers Colony, Gokavaram</p>
+              <p class="text-[11px] text-silk-goldLight mt-0.5">Ph / WhatsApp: +91 99592 12463</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slip Meta & Customer Info -->
+        <div class="p-5 sm:p-6 space-y-4 bg-silk-ivory/60">
+          <div class="flex flex-wrap justify-between gap-2 text-xs border-b border-silk-sand pb-3">
+            <div>
+              <span class="text-silk-muted block" data-i18n="slipRefLbl">Estimate Slip No:</span>
+              <strong id="slipRefNo" class="text-silk-maroon font-mono text-sm">SH-202611-101</strong>
+            </div>
+            <div class="text-right">
+              <span class="text-silk-muted block" data-i18n="slipDateLbl">Date & Time:</span>
+              <strong id="slipDateStr" class="text-silk-ink">28 Nov 2026</strong>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs bg-white p-3.5 rounded-xl border border-silk-sand">
+            <div>
+              <span class="text-silk-muted block" data-i18n="slipCustLbl">Customer Name:</span>
+              <strong id="slipCustName" class="text-sm text-silk-ink">Valued Customer</strong>
+            </div>
+            <div>
+              <span class="text-silk-muted block" data-i18n="slipDelLbl">Delivery Speed:</span>
+              <strong id="slipDeliveryMode" class="text-sm text-silk-maroon">Standard (3 Days)</strong>
+            </div>
+            <div id="slipPhoneWrap" class="hidden">
+              <span class="text-silk-muted block">Customer Phone:</span>
+              <strong id="slipCustPhone" class="text-silk-ink"></strong>
+            </div>
+            <div id="slipNotesWrap" class="col-span-2 hidden border-t border-silk-sand/70 pt-2">
+              <span class="text-silk-muted block" data-i18n="slipNotesLbl">Design / Measurement Note:</span>
+              <strong id="slipNotesText" class="text-silk-ink"></strong>
+            </div>
+          </div>
+
+          <!-- Itemized Table -->
+          <div class="bg-white rounded-xl border border-silk-sand overflow-hidden">
+            <div class="bg-silk-cream px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-silk-muted flex justify-between">
+              <span data-i18n="slipItemCol">Stitching & Fabric Particulars</span>
+              <span data-i18n="slipAmtCol">Amount (₹)</span>
+            </div>
+            <div id="slipLineItems" class="divide-y divide-silk-sand/70 px-4 text-xs sm:text-sm">
+              <!-- Populated by JS -->
+            </div>
+            <div class="bg-silk-maroon/5 px-4 py-3 border-t-2 border-silk-gold/50 flex items-center justify-between">
+              <div>
+                <span class="font-bold text-silk-ink text-sm block" data-i18n="slipGrandTotal">Estimated Total Payable</span>
+                <span class="text-[11px] text-silk-muted" data-i18n="slipDisclaimer">*Subject to final cloth & design inspection at Stitch House</span>
+              </div>
+              <span id="slipGrandAmount" class="font-serif text-3xl font-bold text-silk-maroon">₹240</span>
+            </div>
+          </div>
+
+          <div class="text-center text-[11px] text-silk-muted pt-1">
+            Elegance in Every Stitch • Open All 7 Days (9:30 AM – 6:00 PM)
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Action Controls (Excluded from saved image) -->
+      <div id="slipModalActions" class="p-4 sm:p-5 bg-silk-cream/80 border-t border-silk-sand space-y-2.5">
+        <div id="slipStatusToast" class="hidden text-xs font-semibold text-center py-2 px-3 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300"></div>
+
+        <!-- Step 1: Save Receipt Image -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="downloadSlipImage('png')" class="py-2.5 px-3 rounded-xl bg-silk-maroon hover:bg-silk-wine text-silk-ivory font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
+            <span>🖼️</span>
+            <span data-i18n="btnSavePng">Save Slip (PNG)</span>
+          </button>
+          <button type="button" onclick="downloadSlipImage('jpeg')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-silk-ivory border border-silk-maroon/40 text-silk-maroon font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
+            <span>📸</span>
+            <span data-i18n="btnSaveJpg">Save Slip (JPG)</span>
+          </button>
+        </div>
+
+        <!-- Step 2: Direct Redirect to Venkata Lakshmi Garu on WhatsApp -->
+        <a id="directWhatsAppBtn" href="https://wa.me/919959212463" target="_top" rel="noopener" onclick="return openVenkataLakshmiWhatsApp(event)" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>💬</span>
+          <span data-i18n="btnDirectWa">Order on WhatsApp</span>
+        </a>
+
+        <div class="grid grid-cols-2 gap-2 pt-0.5">
+          <button type="button" onclick="shareSlipViaSystem()" class="py-2 px-3 rounded-lg bg-white hover:bg-silk-ivory border border-silk-sand text-silk-ink font-semibold text-[11px] transition">
+            📤 <span data-i18n="btnShareFile">Share Image File</span>
+          </button>
+          <button type="button" onclick="closeEstimateSlip()" class="py-2 px-3 rounded-lg bg-white hover:bg-silk-ivory border border-silk-sand text-silk-muted font-semibold text-[11px] transition">
+            ✎ <span data-i18n="btnEditSlip">Edit Estimate</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STUDIO_WA_NUMBER = '919959212463';
+    const LINING_CLOTH_RATE = 80; // blouse lining cloth (per piece)
+    // Lining cloth charged by Stitch House, per garment (edit these to change rates)
+    const LINING_RATES = { lining_blouse: 80, bridal_maggam: 80, salwar_suit: 180, anarkali: 250, lehenga: 250, kids_ethnic: 120 };
+    // Padded cups / latkans apply to blouses only
+    const BLOUSE_IDS = ['plain_blouse', 'lining_blouse', 'bridal_maggam'];
+    // Add photos of finished work here, e.g. { src: 'images/bridal-1.jpg', alt: 'Bridal Maggam blouse' }
+    const GALLERY_IMAGES = [];
+
+    const servicesData = [
+      {
+        id: 'plain_blouse',
+        category: 'blouse',
+        price: 120,
+        urgentExtra: 150,
+        hasLiningOption: false,
+        en: {
+          name: 'Plain Blouse',
+          desc: 'Comfortable daily-wear cotton or silk-cotton blouse with neat darts, piping, and secure hook finishing.',
+          tag: '3 Days • ₹120'
+        },
+        te: {
+          name: 'ప్లెయిన్ బ్లౌజ్ (Plain Blouse)',
+          desc: 'రోజువారీ వాడకానికి సౌకర్యవంతమైన ఫిట్టింగ్, పైపింగ్ మరియు నీట్ హుక్స్ ఫినిషింగ్‌తో కుట్టబడును.',
+          tag: '3 రోజులు • ₹120'
+        }
+      },
+      {
+        id: 'lining_blouse',
+        category: 'blouse',
+        price: 240,
+        urgentExtra: 150,
+        hasLiningOption: true,
+        defaultLining: true,
+        en: {
+          name: 'Lining Blouse',
+          desc: 'Pre-shrunk lining finish for silk & fancy sarees. Customer provides lining cloth (or +₹80 if provided by Stitch House).',
+          tag: '3 Days • ₹240*'
+        },
+        te: {
+          name: 'లైనింగ్ బ్లౌజ్ (Lining Blouse)',
+          desc: 'పట్టు & ఫ్యాన్సీ చీరలకు పర్ఫెక్ట్ ఫిట్టింగ్. లైనింగ్ క్లాత్ కస్టమర్ తీసుకురావాలి (లేదా మా వద్ద తీసుకుంటే +₹80 అదనం).',
+          tag: '3 రోజులు • ₹240*'
+        }
+      },
+      {
+        id: 'bridal_maggam',
+        category: 'blouse',
+        price: 950,
+        urgentExtra: 250,
+        hasLiningOption: true,
+        defaultLining: false,
+        en: {
+          name: 'Designer / Maggam / Bridal Blouse',
+          desc: 'Heavy bridal Maggam work, princess cut, boat neck, deep back designs, and custom latkans.',
+          tag: 'Bridal • From ₹950'
+        },
+        te: {
+          name: 'డిజైనర్ / మగ్గం / బ్రైడల్ బ్లౌజ్',
+          desc: 'పెళ్లిళ్ల ప్రత్యేక మగ్గం వర్క్, ప్రిన్సెస్ కట్, బోట్ నెక్ మరియు అందమైన లట్కన్స్‌తో డిజైన్ చేయబడును.',
+          tag: 'బ్రైడల్ • ₹950 నుండి'
+        }
+      },
+      {
+        id: 'salwar_suit',
+        category: 'ethnic',
+        price: 250,
+        urgentExtra: 150,
+        hasLiningOption: true,
+        defaultLining: false,
+        en: {
+          name: 'Punjabi / Salwar Suit',
+          desc: 'Custom-fitted kurta top with Patiala, churidar, or straight pant stitching and neck styling.',
+          tag: '3 Days • ₹250'
+        },
+        te: {
+          name: 'పంజాబీ / సల్వార్ సూట్',
+          desc: 'మీ కొలతలకు తగినట్లుగా కుర్తా టాప్ మరియు పటియాలా, చుడీదార్ లేదా స్ట్రెయిట్ ప్యాంట్ స్టిచింగ్.',
+          tag: '3 రోజులు • ₹250'
+        }
+      },
+      {
+        id: 'anarkali',
+        category: 'ethnic',
+        price: 270,
+        urgentExtra: 150,
+        hasLiningOption: true,
+        defaultLining: false,
+        en: {
+          name: 'Anarkali / Long Frock',
+          desc: 'Graceful flared umbrella and kali-cut long frocks crafted from sarees or dress materials.',
+          tag: '3 Days • ₹270'
+        },
+        te: {
+          name: 'అనార్కలీ / లాంగ్ ఫ్రాక్',
+          desc: 'చీరలు లేదా డ్రెస్ మెటీరియల్స్‌తో అందమైన ఫ్లేర్డ్ అంబ్రెల్లా మరియు లాంగ్ ఫ్రాక్స్ కుట్టబడును.',
+          tag: '3 రోజులు • ₹270'
+        }
+      },
+      {
+        id: 'lehenga',
+        category: 'ethnic',
+        price: 230,
+        urgentExtra: 150,
+        hasLiningOption: true,
+        defaultLining: false,
+        en: {
+          name: 'Lehenga / Half-Saree (Langa Voni)',
+          desc: 'Traditional Pattu Langa Voni & festive lehenga skirts with structured waistband and zip closure.',
+          tag: '3 Days • ₹230'
+        },
+        te: {
+          name: 'లెహంగా / హాఫ్-శారీ (లంగా ఓణీ)',
+          desc: 'పట్టు లంగా ఓణీలు మరియు పండుగ లెహంగాలు చక్కటి ఫినిషింగ్‌తో కుట్టబడును.',
+          tag: '3 రోజులు • ₹230'
+        }
+      },
+      {
+        id: 'saree_fall',
+        category: 'saree',
+        price: 100,
+        urgentExtra: 50,
+        hasLiningOption: false,
+        en: {
+          name: 'Saree Fall & Pico',
+          desc: 'Invisible hand-stitched saree fall attachment and neat edge pico finishing for silk & cotton sarees.',
+          tag: 'Quick • ₹100'
+        },
+        te: {
+          name: 'శారీ ఫాల్ & పీకో (Saree Fall & Pico)',
+          desc: 'పట్టు మరియు కాటన్ చీరలకు కుట్టు బయటకు కనిపించకుండా నీట్‌గా ఫాల్ మరియు పీకో వేయబడును.',
+          tag: 'త్వరితగతిన • ₹100'
+        }
+      },
+      {
+        id: 'kids_ethnic',
+        category: 'saree',
+        price: 200,
+        urgentExtra: 150,
+        hasLiningOption: true,
+        defaultLining: false,
+        en: {
+          name: 'Kids Ethnic / Pattu Frocks',
+          desc: 'Soft-lined kids pattu pavadai, birthday frocks, and festive outfits tailored for comfort.',
+          tag: '3 Days • ₹200'
+        },
+        te: {
+          name: 'పిల్లల పట్టు ఫ్రాక్స్ & ఎత్నిక్ వేర్',
+          desc: 'చిన్నారులకు మెత్తని లైనింగ్‌తో కూడిన పట్టు పావడాలు మరియు ఫ్రాక్స్ సౌకర్యవంతంగా కుట్టబడును.',
+          tag: '3 రోజులు • ₹200'
+        }
+      },
+      {
+        id: 'alterations',
+        category: 'saree',
+        price: 50,
+        urgentExtra: 50,
+        hasLiningOption: false,
+        en: {
+          name: 'Alterations & Restyling',
+          desc: 'Blouse tightening/loosening, sleeve additions, kurta length adjustment, and zip replacement.',
+          tag: 'From ₹50'
+        },
+        te: {
+          name: 'ఆల్టరేషన్స్ (Alterations)',
+          desc: 'బ్లౌజ్ టైట్/లూజ్ చేయడం, హ్యాండ్స్ జతచేయడం మరియు డ్రెస్ పొడవు సర్దుబాటు చేయబడును.',
+          tag: '₹50 నుండి'
+        }
+      }
+    ];
+
+    const fitPointsData = [
+      {
+        num: '01',
+        enTitle: 'Shoulder & Neck Drop',
+        enDesc: 'Measured accurately across the shoulder bone so blouse straps stay firmly in place without slipping—even on deep back-neck designs.',
+        teTitle: 'భుజం & మెడ కొలత (Shoulder & Neck)',
+        teDesc: 'డీప్ నెక్ డిజైన్లలో కూడా భుజాలు జారిపోకుండా ఖచ్చితమైన కొలతలతో కటింగ్ చేయబడును.'
+      },
+      {
+        num: '02',
+        enTitle: 'Armhole Curve & Ease',
+        enDesc: 'Smooth, zero-pucker armhole shaping that prevents tightness or bunching under the arms during long wedding events.',
+        teTitle: 'ఆర్మ్‌హోల్ ఫిట్టింగ్ (Armhole Curve)',
+        teDesc: 'చేతుల కింద ముడతలు రాకుండా, రోజంతా సౌకర్యవంతంగా ఉండేలా నీట్ ఆర్మ్‌హోల్ కటింగ్.'
+      },
+      {
+        num: '03',
+        enTitle: 'Bust & Princess Dart Placement',
+        enDesc: 'Custom apex and dart alignment tailored to your body structure for a flattering, structured silhouette.',
+        teTitle: 'డాట్స్ & కప్ ఫిట్టింగ్ (Dart Placement)',
+        teDesc: 'మీ శరీర ఆకృతికి సరిగ్గా సరిపోయేలా డాట్స్ మరియు ప్రిన్సెస్ కట్ అమరిక.'
+      },
+      {
+        num: '04',
+        enTitle: 'Waistband & Margin Allowance',
+        enDesc: 'Clean waist grip with generous inner seam margins so your garment can be easily adjusted in the future.',
+        teTitle: 'నడుము కొలత & లోపలి కచ్చు (Margins)',
+        teDesc: 'భవిష్యత్తులో అవసరమైతే కొలతలు మార్చుకోవడానికి వీలుగా లోపల తగినంత క్లాత్ కచ్చు ఉంచబడును.'
+      }
+    ];
+
+    const i18nStrings = {
+      en: {
+        topHours: 'Open All 7 Days: 9:30 AM – 6:00 PM • Drivers Colony, Gokavaram',
+        brandSub: 'By Venkata Lakshmi',
+        navServices: 'Services & Tariff',
+        navEstimator: 'Price Estimator',
+        navFit: 'Fit Guide',
+        navLocation: 'Location & Hours',
+        navBook: 'Get Estimate Slip',
+        heroBadge: '29 Years of Master Tailoring Craftsmanship • Est. 1997',
+        heroTitle1: 'Elegance in',
+        heroTitle2: 'Every Stitch.',
+        heroDesc: 'Bespoke ladies tailoring by Master Tailor <strong>Venkata Lakshmi</strong> in Drivers Colony, Gokavaram. From everyday cotton blouses to intricate bridal Maggam work, custom lehengas, and salwar suits—tailored to your exact silhouette in 3 days.',
+        heroCta1: 'Calculate Price & Generate Slip',
+        heroCta2: 'WhatsApp Venkata Lakshmi Garu',
+        statExp: 'Years Experience',
+        statStd: 'Standard Delivery',
+        statExpDel: 'Urgent Stitching',
+        cardLabel: 'Master Tailor & Founder',
+        cardPoint1: '<strong>Zero-Pucker Armhole & Neckline Fit:</strong> Precision cutting refined over 29 years of tailoring.',
+        cardPoint2: '<strong>24-Hour Express Stitching:</strong> Urgent function or wedding blouse delivery (+₹50 to ₹250).',
+        cardPoint3: '<strong>Paid Doorstep Visit Available:</strong> Convenient home measurement & pickup service in Gokavaram.',
+        cardPoint4: '<strong>All 7 Days Open:</strong> Visit anytime between 9:30 AM and 6:00 PM at Drivers Colony.',
+        openMaps: 'Google Maps',
+        secServicesTag: 'Transparent Stitching Tariff',
+        secServicesTitle: 'Bespoke Services & Starting Prices',
+        catAll: 'All Services',
+        catBlouse: 'Blouses',
+        catEthnic: 'Suits & Lehengas',
+        catSaree: 'Saree, Kids & Alterations',
+        liningNotice: '<strong>Lining Cloth Policy:</strong> For Lining Blouses (₹240), customers may bring their own matching lining cloth. If you do not bring lining cloth, Stitch House will provide quality cotton lining at an additional fabric charge (₹80/blouse).',
+        estTag: 'Instant Estimate & Digital Slip',
+        estTitle: 'Stitching Price Estimator',
+        estSub: 'Select your garment, lining preference, and delivery speed to generate a formal Stitch House Estimate Slip that you can download as PNG/JPG and send directly to Venkata Lakshmi Garu on WhatsApp.',
+        lblCustName: 'Your Name *',
+        lblCustPhone: 'Your Mobile Number (Optional)',
+        lblGarment: 'Select Garment / Service',
+        lblQty: 'Quantity',
+        lblLiningSource: 'Lining Cloth Arrangement',
+        liningHint: 'Required for Lining Stitching',
+        optCustLining: 'I will provide Lining Cloth',
+        optCustLiningSub: 'No extra fabric charge (+₹0)',
+        optStudioLining: 'Stitch House provides Lining',
+        optStudioLiningSub: 'Cotton lining cloth (+₹80 / piece)',
+        lblAddons: 'Optional Finishing & Services',
+        addonCups: 'Padded Cups / Princess Cut',
+        addonLatkans: 'Designer Piping & Latkans',
+        addonDoorstep: 'Paid Doorstep Measurement / Pickup (Gokavaram)',
+        lblDelivery: 'Delivery Timeline',
+        delStd: 'Standard Delivery (3 Days)',
+        delStdSub: 'Regular queue • +₹0',
+        delUrgent: 'Urgent Express (Within 24 Hours)',
+        delUrgentSub: '+₹150 (or +₹250 for Bridal/Maggam)',
+        lblNotes: 'Neck Design / Measurement Notes (Optional)',
+        sumTag: 'Live Estimate Preview',
+        sumTitle: 'Stitch House Summary',
+        sumTotalLbl: 'Estimated Total',
+        sumNote: 'Final price confirmed upon cloth check',
+        btnGenSlip: 'Generate Estimate Slip & Review',
+        btnGenHint: 'Generates an itemized invoice slip you can save as PNG/JPG and send directly to Venkata Lakshmi Garu on WhatsApp.',
+        fitTag: 'Precision Fitting',
+        fitTitle: 'How We Ensure Your Perfect Fit',
+        fitSub: 'No need to worry if you do not know your measurements—simply bring a well-fitting sample blouse/kurti, or tap any measurement point below to see how Venkata Lakshmi Garu takes your fit.',
+        fitBadge: 'Tailor Fit Check',
+        sampleTipTitle: 'Easiest Option: Send a Sample Garment',
+        sampleTipDesc: 'Bring one favorite blouse or Punjabi dress that fits you well—we replicate the exact comfort and darts.',
+        footerTagline: 'Elegance in Every Stitch • By Venkata Lakshmi',
+        footerAbout: 'Trusted by families in Gokavaram for 29 years. Specializing in Plain & Lining Blouses, Bridal Maggam Work, Punjabi Suits, Anarkalis, Lehengas, Saree Fall & Pico, and precision alterations.',
+        footerAddrHead: 'Studio Address',
+        footerHoursHead: 'Working Hours',
+        daysAll: 'Monday – Sunday:',
+        openAllBadge: '✓ Open All 7 Days (No Weekly Off)',
+        doorstepNote: '✓ Paid Doorstep Visit available in Gokavaram',
+        slipBadge: 'Customer Estimate Slip',
+        slipRefLbl: 'Estimate Slip No:',
+        slipDateLbl: 'Date & Time:',
+        slipCustLbl: 'Customer Name:',
+        slipDelLbl: 'Delivery Speed:',
+        slipNotesLbl: 'Design / Measurement Note:',
+        slipItemCol: 'Stitching & Fabric Particulars',
+        slipAmtCol: 'Amount (₹)',
+        slipGrandTotal: 'Estimated Total Payable',
+        slipDisclaimer: '*Subject to final cloth & design inspection at Stitch House',
+        btnSavePng: 'Save Slip (PNG)',
+        btnSaveJpg: 'Save Slip (JPG)',
+        btnDirectWa: 'Order on WhatsApp',
+        btnShareFile: 'Share Image File',
+        galleryTitle: 'Our Recent Work',
+        btnEditSlip: 'Edit Estimate'
+      },
+      te: {
+        topHours: 'వారంలో 7 రోజులు తెరిచి ఉంటుంది: ఉదయం 9:30 – సాయంత్రం 6:00 • డ్రైవర్స్ కాలనీ, గోకవరం',
+        brandSub: 'వెంకట లక్ష్మి గారిచే',
+        navServices: 'సేవలు & ధరలు',
+        navEstimator: 'ధర అంచనా (Estimator)',
+        navFit: 'ఫిట్టింగ్ గైడ్',
+        navLocation: 'చిరునామా & సమయాలు',
+        navBook: 'ఎస్టిమేట్ స్లిప్ పొందండి',
+        heroBadge: '29 సంవత్సరాల అనుభవజ్ఞులైన టైలరింగ్ నైపుణ్యం • స్థాపన 1997',
+        heroTitle1: 'ప్రతి కుట్టులోనూ',
+        heroTitle2: 'సొగసు & నాణ్యత.',
+        heroDesc: 'డ్రైవర్స్ కాలనీ, గోకవరంలో మాస్టర్ టైలర్ <strong>వెంకట లక్ష్మి</strong> గారిచే లేడీస్ టైలరింగ్. సాధారణ బ్లౌజుల నుండి బ్రైడల్ మగ్గం వర్క్, లెహంగాలు మరియు పంజాబీ డ్రెస్సుల వరకు కేవలం 3 రోజుల్లో పర్ఫెక్ట్ ఫిట్టింగ్‌తో కుట్టబడును.',
+        heroCta1: 'ధర లెక్కించి స్లిప్ పొందండి',
+        heroCta2: 'వెంకట లక్ష్మి గారికి WhatsApp చేయండి',
+        statExp: 'సంవత్సరాల అనుభవం',
+        statStd: 'సాధారణ డెలివరీ',
+        statExpDel: 'అర్జంట్ స్టిచింగ్',
+        cardLabel: 'మాస్టర్ టైలర్ & వ్యవస్థాపకులు',
+        cardPoint1: '<strong>ముడతలు లేని పర్ఫెక్ట్ ఫిట్టింగ్:</strong> 29 ఏళ్ల అనుభవంతో కూడిన ఖచ్చితమైన కటింగ్.',
+        cardPoint2: '<strong>24 గంటల్లో అర్జంట్ డెలివరీ:</strong> పెళ్లిళ్లు లేదా ఫంక్షన్లకు అత్యవసర స్టిచింగ్ (+₹150 నుండి ₹250).',
+        cardPoint3: '<strong>డోర్‌స్టెప్ విజిట్ సదుపాయం:</strong> గోకవరంలో ఇంటి వద్దకే వచ్చి కొలతలు తీసుకునే సదుపాయం (Paid).',
+        cardPoint4: '<strong>వారంలో 7 రోజులు తెరిచి ఉంటుంది:</strong> ఉదయం 9:30 నుండి సాయంత్రం 6:00 వరకు.',
+        openMaps: 'గూగుల్ మ్యాప్స్',
+        secServicesTag: 'పారదర్శక స్టిచింగ్ ధరలు',
+        secServicesTitle: 'మా సేవలు & ప్రారంభ ధరలు',
+        catAll: 'అన్ని సేవలు',
+        catBlouse: 'బ్లౌజులు',
+        catEthnic: 'డ్రెస్సులు & లెహంగాలు',
+        catSaree: 'శారీ ఫాల్, పిల్లలు & ఆల్టరేషన్స్',
+        liningNotice: '<strong>లైనింగ్ క్లాత్ నియమం:</strong> లైనింగ్ బ్లౌజ్ (₹240) కుట్టించుకునే కస్టమర్లు తమ లైనింగ్ క్లాత్ తెచ్చుకోవాలి. ఒకవేళ మీరు లైనింగ్ క్లాత్ తీసుకురాకపోతే, Stitch House నుండి నాణ్యమైన కాటన్ లైనింగ్ క్లాత్ వేయబడును (ఒక్కో బ్లౌజ్‌కు +₹80 అదనం).',
+        estTag: 'తక్షణ ధర అంచనా & డిజిటల్ స్లిప్',
+        estTitle: 'స్టిచింగ్ ధర అంచనా (Price Estimator)',
+        estSub: 'మీకు కావాల్సిన బ్లౌజ్ లేదా డ్రెస్, లైనింగ్ క్లాత్ వివరాలు ఎంచుకుని ఎస్టిమేట్ స్లిప్ తయారు చేసుకోండి. స్లిప్ ఇమేజ్ డౌన్‌లోడ్ చేసి నేరుగా వెంకట లక్ష్మి గారికి WhatsApp లో పంపవచ్చు.',
+        lblCustName: 'మీ పేరు *',
+        lblCustPhone: 'మీ మొబైల్ నంబర్ (ఐచ్ఛికం)',
+        lblGarment: 'బ్లౌజ్ / డ్రెస్ రకం ఎంచుకోండి',
+        lblQty: 'సంఖ్య (Qty)',
+        lblLiningSource: 'లైనింగ్ క్లాత్ వివరాలు',
+        liningHint: 'లైనింగ్ స్టిచింగ్ కోసం',
+        optCustLining: 'నేనే లైనింగ్ క్లాత్ ఇస్తాను',
+        optCustLiningSub: 'అదనపు క్లాత్ ఛార్జీ లేదు (+₹0)',
+        optStudioLining: 'Stitch House వారే లైనింగ్ వేయాలి',
+        optStudioLiningSub: 'కాటన్ లైనింగ్ క్లాత్ (+₹80 / ఒకటికి)',
+        lblAddons: 'అదనపు డిజైన్ & సేవలు',
+        addonCups: 'ప్యాడెడ్ కప్స్ / ప్రిన్సెస్ కట్',
+        addonLatkans: 'డిజైనర్ పైపింగ్ & లట్కన్స్',
+        addonDoorstep: 'ఇంటి వద్ద కొలతలు / పికప్ (Paid Doorstep Visit)',
+        lblDelivery: 'డెలివరీ సమయం',
+        delStd: 'సాధారణ డెలివరీ (3 రోజులు)',
+        delStdSub: 'సాధారణ సమయం • +₹0',
+        delUrgent: 'అర్జంట్ డెలివరీ (24 గంటల్లోపు)',
+        delUrgentSub: '+₹150 (బ్రైడల్/మగ్గం బ్లౌజ్‌కు +₹250)',
+        lblNotes: 'నెక్ డిజైన్ / కొలతల వివరాలు (ఐచ్ఛికం)',
+        sumTag: 'లైవ్ ధర వివరాలు',
+        sumTitle: 'Stitch House సారాంశం',
+        sumTotalLbl: 'అంచనా మొత్తం ధర',
+        sumNote: 'క్లాత్ పరిశీలన తర్వాత తుది ధర నిర్ధారించబడును',
+        btnGenSlip: 'ఎస్టిమేట్ స్లిప్ తయారు చేసి చూడండి',
+        btnGenHint: 'మీ వివరాలతో కూడిన బిల్లు స్లిప్ ఓపెన్ అవుతుంది, దానిని PNG/JPG గా సేవ్ చేసి వెంకట లక్ష్మి గారికి WhatsApp చేయవచ్చు.',
+        fitTag: 'ఖచ్చితమైన ఫిట్టింగ్',
+        fitTitle: 'మేము పర్ఫెక్ట్ ఫిట్టింగ్ ఎలా ఇస్తామంటే',
+        fitSub: 'మీకు కొలతలు తెలియకపోయినా పర్వాలేదు—మీకు బాగా సరిపోయే ఒక ఆది బ్లౌజ్ లేదా డ్రెస్ తెస్తే సరిపోతుంది.',
+        fitBadge: 'టైలర్ ఫిట్ చెక్',
+        sampleTipTitle: 'సులభమైన పద్ధతి: ఆది బ్లౌజ్ / డ్రెస్ పంపండి',
+        sampleTipDesc: 'మీకు బాగా సరిపోయే ఒక బ్లౌజ్ లేదా పంజాబీ డ్రెస్ ఇస్తే, అదే కొలతలతో పర్ఫెక్ట్‌గా కుట్టిస్తాము.',
+        footerTagline: 'ప్రతి కుట్టులోనూ సొగసు • వెంకట లక్ష్మి గారిచే',
+        footerAbout: 'గోకవరంలో 29 సంవత్సరాలుగా కుటుంబాల నమ్మకాన్ని పొందిన లేడీస్ టైలరింగ్ స్టూడియో.',
+        footerAddrHead: 'స్టూడియో చిరునామా',
+        footerHoursHead: 'పని వేళలు',
+        daysAll: 'సోమవారం – ఆదివారం:',
+        openAllBadge: '✓ వారంలో 7 రోజులు తెరిచి ఉంటుంది',
+        doorstepNote: '✓ గోకవరంలో Paid Doorstep Visit కలదు',
+        slipBadge: 'కస్టమర్ ఎస్టిమేట్ స్లిప్',
+        slipRefLbl: 'స్లిప్ నంబర్:',
+        slipDateLbl: 'తేదీ & సమయం:',
+        slipCustLbl: 'కస్టమర్ పేరు:',
+        slipDelLbl: 'డెలివరీ రకం:',
+        slipNotesLbl: 'డిజైన్ / కొలతల నోట్:',
+        slipItemCol: 'స్టిచింగ్ & క్లాత్ వివరాలు',
+        slipAmtCol: 'మొత్తం (₹)',
+        slipGrandTotal: 'అంచనా మొత్తం బిల్లు',
+        slipDisclaimer: '*Stitch House వద్ద క్లాత్ & డిజైన్ పరిశీలనకు లోబడి ఉంటుంది',
+        btnSavePng: 'స్లిప్ సేవ్ (PNG)',
+        btnSaveJpg: 'స్లిప్ సేవ్ (JPG)',
+        btnDirectWa: 'WhatsApp లో ఆర్డర్ చేయండి',
+        btnShareFile: 'ఇమేజ్ ఫైల్ షేర్',
+        galleryTitle: 'మా ఇటీవలి పని',
+        btnEditSlip: 'మార్పులు చేయండి'
+      }
+    };
+
+    let currentLang = 'en';
+    let currentCategory = 'all';
+    let activeFitIndex = 0;
+    let latestSlipData = null;
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById('langEnBtn').className = lang === 'en'
+        ? 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition bg-silk-gold text-silk-deep'
+        : 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition text-silk-ivory hover:text-silk-goldLight';
+      document.getElementById('langTeBtn').className = lang === 'te'
+        ? 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition bg-silk-gold text-silk-deep'
+        : 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition text-silk-ivory hover:text-silk-goldLight';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18nStrings[lang] && i18nStrings[lang][key]) {
+          el.innerHTML = i18nStrings[lang][key];
+        }
+      });
+
+      renderServices();
+      populateGarmentDropdown();
+      renderFitPoints();
+      updateLiveSummary();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function filterServices(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = 'filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-silk-cream text-silk-ink hover:bg-silk-sand transition';
+      });
+      btn.className = 'filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-silk-maroon text-silk-ivory transition';
+      renderServices();
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      const filtered = currentCategory === 'all'
+        ? servicesData
+        : servicesData.filter(s => s.category === currentCategory);
+
+      grid.innerHTML = filtered.map(item => {
+        const copy = item[currentLang];
+        const selectBtnLabel = currentLang === 'en' ? 'Estimate This →' : 'ధర లెక్కించండి →';
+        return `
+          <div class="bg-white rounded-2xl p-6 zari-border shadow-card flex flex-col justify-between hover:-translate-y-0.5 transition">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full bg-silk-cream text-silk-maroon text-[11px] font-bold">${copy.tag}</span>
+                <span class="font-serif text-2xl font-bold text-silk-maroon">₹${item.price}</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-silk-ink mb-2">${copy.name}</h3>
+              <p class="text-xs sm:text-sm text-silk-muted leading-relaxed">${copy.desc}</p>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-silk-sand/70 flex items-center justify-between">
+              <span class="text-[11px] text-silk-muted">${currentLang === 'en' ? 'Urgent 24h: +₹' + item.urgentExtra : 'అర్జంట్ 24గం: +₹' + item.urgentExtra}</span>
+              <button type="button" onclick="selectGarmentForEstimate('${item.id}')" class="text-xs font-bold text-silk-maroon hover:text-silk-wine">
+                ${selectBtnLabel}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function populateGarmentDropdown() {
+      const select = document.getElementById('garmentSelect');
+      const prevVal = select.value || 'lining_blouse';
+      select.innerHTML = servicesData.map(item => {
+        const name = item[currentLang].name;
+        return `<option value="${item.id}">${name} — ₹${item.price}</option>`;
+      }).join('');
+      select.value = prevVal;
+      handleGarmentChange();
+    }
+
+    function selectGarmentForEstimate(id) {
+      document.getElementById('garmentSelect').value = id;
+      handleGarmentChange();
+      document.getElementById('estimator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleGarmentChange() {
+      const selectedId = document.getElementById('garmentSelect').value;
+      const service = servicesData.find(s => s.id === selectedId) || servicesData[1];
+      const liningBox = document.getElementById('liningBox');
+
+      if (service.hasLiningOption) {
+        liningBox.classList.remove('hidden');
+      } else {
+        liningBox.classList.add('hidden');
+        document.querySelector('input[name="liningSource"][value="customer"]').checked = true;
+      }
+      const isBlouse = BLOUSE_IDS.includes(service.id);
+      ['addonCups', 'addonLatkans'].forEach(id => {
+        const el = document.getElementById(id);
+        el.closest('label').classList.toggle('hidden', !isBlouse);
+        if (!isBlouse) el.checked = false;
+      });
+      updateLiveSummary();
+    }
+
+    function adjustQty(delta) {
+      const input = document.getElementById('garmentQty');
+      let val = parseInt(input.value, 10) || 1;
+      val = Math.max(1, Math.min(20, val + delta));
+      input.value = val;
+      updateLiveSummary();
+    }
+
+    function calculateEstimate() {
+      const selectedId = document.getElementById('garmentSelect').value;
+      const service = servicesData.find(s => s.id === selectedId) || servicesData[1];
+      const qty = Math.min(20, Math.max(1, parseInt(document.getElementById('garmentQty').value, 10) || 1));
+      document.getElementById('garmentQty').value = qty;
+      const liningSource = document.querySelector('input[name="liningSource"]:checked')?.value || 'customer';
+      const deliverySpeed = document.querySelector('input[name="deliverySpeed"]:checked')?.value || 'standard';
+
+      const blouseOnly = BLOUSE_IDS.includes(service.id);
+      const addonCups = blouseOnly && document.getElementById('addonCups').checked;
+      const addonLatkans = blouseOnly && document.getElementById('addonLatkans').checked;
+      const addonDoorstep = document.getElementById('addonDoorstep').checked;
+
+      const items = [];
+      const baseSubtotal = service.price * qty;
+      items.push({
+        labelEn: `${service.en.name} (₹${service.price} × ${qty})`,
+        labelTe: `${service.te.name} (₹${service.price} × ${qty})`,
+        amount: baseSubtotal
+      });
+
+      if (service.hasLiningOption) {
+        if (liningSource === 'studio') {
+          const liningRate = LINING_RATES[service.id] || LINING_CLOTH_RATE;
+          const liningTotal = liningRate * qty;
+          items.push({
+            labelEn: `Cotton Lining Cloth by Stitch House (₹${liningRate} × ${qty})`,
+            labelTe: `Stitch House కాటన్ లైనింగ్ క్లాత్ (₹${liningRate} × ${qty})`,
+            amount: liningTotal
+          });
+        } else {
+          items.push({
+            labelEn: 'Lining Cloth: Provided by Customer',
+            labelTe: 'లైనింగ్ క్లాత్: కస్టమర్ ఇస్తారు',
+            amount: 0
+          });
+        }
+      }
+
+      if (addonCups) {
+        items.push({
+          labelEn: `Padded Cups / Princess Cut (₹60 × ${qty})`,
+          labelTe: `ప్యాడెడ్ కప్స్ / ప్రిన్సెస్ కట్ (₹60 × ${qty})`,
+          amount: 60 * qty
+        });
+      }
+
+      if (addonLatkans) {
+        items.push({
+          labelEn: `Designer Piping & Latkans (₹50 × ${qty})`,
+          labelTe: `డిజైనర్ పైపింగ్ & లట్కన్స్ (₹50 × ${qty})`,
+          amount: 50 * qty
+        });
+      }
+
+      if (addonDoorstep) {
+        items.push({
+          labelEn: 'Paid Doorstep Visit / Pickup (Gokavaram)',
+          labelTe: 'డోర్‌స్టెప్ కొలతలు / పికప్ (గోకవరం)',
+          amount: 50
+        });
+      }
+
+      if (deliverySpeed === 'urgent') {
+        items.push({
+          labelEn: 'Urgent Express Delivery (Within 24 Hours)',
+          labelTe: 'అర్జంట్ డెలివరీ (24 గంటల్లోపు)',
+          amount: service.urgentExtra
+        });
+      }
+
+      const total = items.reduce((sum, i) => sum + i.amount, 0);
+
+      return {
+        custName: document.getElementById('custName').value.trim(),
+        custPhone: document.getElementById('custPhone').value.trim(),
+        custNotes: document.getElementById('custNotes').value.trim(),
+        service,
+        qty,
+        liningSource,
+        deliverySpeed,
+        items,
+        total
+      };
+    }
+
+    function updateLiveSummary() {
+      const est = calculateEstimate();
+      const lr = LINING_RATES[est.service.id] || LINING_CLOTH_RATE;
+      const liningSub = document.querySelector('[data-i18n="optStudioLiningSub"]');
+      if (liningSub) liningSub.textContent = currentLang === 'en'
+        ? `Cotton lining cloth (+₹${lr} / piece)` : `కాటన్ లైనింగ్ క్లాత్ (+₹${lr} / ఒకటికి)`;
+      const urgentSub = document.querySelector('[data-i18n="delUrgentSub"]');
+      if (urgentSub) urgentSub.textContent = currentLang === 'en'
+        ? `+₹${est.service.urgentExtra} for this item • subject to availability` : `ఈ ఐటెమ్‌కు +₹${est.service.urgentExtra} • అందుబాటును బట్టి`;
+      const breakdownEl = document.getElementById('liveBreakdown');
+
+      breakdownEl.innerHTML = est.items.map(item => {
+        const label = currentLang === 'en' ? item.labelEn : item.labelTe;
+        const amtText = item.amount === 0 ? '₹0' : `₹${item.amount}`;
+        return `
+          <div class="flex items-start justify-between gap-3">
+            <span class="text-silk-ivory/90 text-xs sm:text-sm">${label}</span>
+            <span class="font-semibold text-silk-goldLight shrink-0">${amtText}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('liveTotalDisplay').textContent = `₹${est.total}`;
+      document.getElementById('liveEstDays').textContent = est.deliverySpeed === 'urgent'
+        ? (currentLang === 'en' ? 'Within 24 Hrs' : '24 గంటల్లోపు')
+        : (currentLang === 'en' ? '3 Days' : '3 రోజులు');
+    }
+
+    function buildWhatsAppMessageText(est, refNo, dateStr) {
+      const itemLines = est.items
+        .map((i, idx) => `${idx + 1}. ${i.labelEn} — Rs.${i.amount}`)
+        .join('\n');
+
+      const lines = [
+        `*STITCH HOUSE — ESTIMATE SLIP*`,
+        `Master Tailor: Venkata Lakshmi (Drivers Colony, Gokavaram)`,
+        `Slip No: ${refNo}`,
+        `Date: ${dateStr}`,
+        `------------------------------`,
+        `Customer: ${est.custName || 'Customer'}`,
+        est.custPhone ? `Phone: ${est.custPhone}` : null,
+        `Delivery: ${est.deliverySpeed === 'urgent' ? 'Urgent Express (Within 24 Hours)' : 'Standard (3 Days)'}`,
+        `------------------------------`,
+        `*Particulars:*`,
+        itemLines,
+        `------------------------------`,
+        `*Estimated Total: Rs.${est.total}*`,
+        est.custNotes ? `Note: ${est.custNotes}` : null,
+        ``,
+        `Namaste Venkata Lakshmi Garu, I would like to place this stitching order as per the estimate slip above. Please confirm.`
+      ].filter(Boolean);
+
+      return lines.join('\n');
+    }
+
+    function buildWhatsAppHref(est, refNo, dateStr) {
+      const messageText = buildWhatsAppMessageText(est, refNo, dateStr);
+      return `https://wa.me/${STUDIO_WA_NUMBER}?text=${encodeURIComponent(messageText)}`;
+    }
+
+    function showSlipToast(msg) {
+      const toast = document.getElementById('slipStatusToast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4500);
+    }
+
+    function showFieldError(inputId, msg) {
+      const input = document.getElementById(inputId);
+      let p = document.getElementById(inputId + 'Error');
+      if (!p) {
+        p = document.createElement('p');
+        p.id = inputId + 'Error';
+        p.className = 'text-xs text-red-700 mt-1 hidden';
+        p.setAttribute('role', 'alert');
+        input.insertAdjacentElement('afterend', p);
+      }
+      p.textContent = msg || '';
+      p.classList.toggle('hidden', !msg);
+      input.classList.toggle('border-red-500', !!msg);
+    }
+
+    function validateCustomer() {
+      const en = currentLang === 'en';
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+      const nameMsg = name ? '' : (en ? 'Please enter your name.' : 'దయచేసి మీ పేరు నమోదు చేయండి.');
+      const phoneMsg = !document.getElementById('custPhone').value.trim() || /^[6-9]\d{9}$/.test(phone)
+        ? '' : (en ? 'Enter a valid 10-digit mobile number.' : 'సరైన 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి.');
+      showFieldError('custName', nameMsg);
+      showFieldError('custPhone', phoneMsg);
+      if (nameMsg || phoneMsg) {
+        document.getElementById(nameMsg ? 'custName' : 'custPhone').focus();
+        return false;
+      }
+      return true;
+    }
+
+    let lastFocusedEl = null;
+
+    function openEstimateSlip() {
+      if (!validateCustomer()) return;
+      const est = calculateEstimate();
+      const now = new Date();
+      const p2 = n => String(n).padStart(2, '0');
+      const refNo = `SH-${now.getFullYear()}${p2(now.getMonth() + 1)}${p2(now.getDate())}-${p2(now.getHours())}${p2(now.getMinutes())}${p2(now.getSeconds())}`;
+      const dateStr = now.toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      }) + ' • ' + now.toLocaleTimeString('en-IN', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      latestSlipData = { est, refNo, dateStr };
+      try { localStorage.setItem('sh_last_slip', refNo); } catch (e) {}
+
+      document.getElementById('slipRefNo').textContent = refNo;
+      document.getElementById('slipDateStr').textContent = dateStr;
+      document.getElementById('slipCustName').textContent = est.custName || (currentLang === 'en' ? 'Walk-in / WhatsApp Customer' : 'కస్టమర్');
+
+      document.getElementById('slipDeliveryMode').textContent = est.deliverySpeed === 'urgent'
+        ? (currentLang === 'en' ? 'Urgent Express (Within 24 Hrs)' : 'అర్జంట్ (24 గంటల్లోపు)')
+        : (currentLang === 'en' ? 'Standard Delivery (3 Days)' : 'సాధారణ డెలివరీ (3 రోజులు)');
+
+      const phoneWrap = document.getElementById('slipPhoneWrap');
+      if (est.custPhone) {
+        phoneWrap.classList.remove('hidden');
+        document.getElementById('slipCustPhone').textContent = est.custPhone;
+      } else {
+        phoneWrap.classList.add('hidden');
+      }
+
+      const notesWrap = document.getElementById('slipNotesWrap');
+      if (est.custNotes) {
+        notesWrap.classList.remove('hidden');
+        document.getElementById('slipNotesText').textContent = est.custNotes;
+      } else {
+        notesWrap.classList.add('hidden');
+      }
+
+      document.getElementById('slipLineItems').innerHTML = est.items.map(item => {
+        const label = currentLang === 'en' ? item.labelEn : item.labelTe;
+        return `
+          <div class="py-2.5 flex items-start justify-between gap-3">
+            <span class="text-silk-ink">${label}</span>
+            <span class="font-bold text-silk-ink shrink-0">₹${item.amount}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('slipGrandAmount').textContent = `₹${est.total}`;
+
+      const waUrl = buildWhatsAppHref(est, refNo, dateStr);
+      document.getElementById('directWhatsAppBtn').setAttribute('href', waUrl);
+
+      document.getElementById('slipModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lastFocusedEl = document.activeElement;
+      document.getElementById('closeSlipBtn').focus();
+    }
+
+    function closeEstimateSlip() {
+      document.getElementById('slipModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      if (lastFocusedEl && lastFocusedEl.focus) lastFocusedEl.focus();
+    }
+
+    async function renderSlipCanvas() {
+      const target = document.getElementById('slipCaptureArea');
+      if (typeof html2canvas === 'undefined') {
+        return null;
+      }
+      return await html2canvas(target, {
+        scale: 2.5,
+        backgroundColor: '#FFFFFF',
+        useCORS: true
+      });
+    }
+
+    async function downloadSlipImage(format) {
+      if (!latestSlipData) return;
+      try {
+        showSlipToast(currentLang === 'en' ? 'Generating slip image...' : 'స్లిప్ ఇమేజ్ తయారవుతోంది...');
+        const canvas = await renderSlipCanvas();
+        if (!canvas) {
+          window.print();
+          return;
+        }
+        const ext = format === 'jpeg' ? 'jpg' : 'png';
+        const mime = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, mime, 0.95));
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.download = `StitchHouse-Slip-${latestSlipData.refNo}.${ext}`;
+        link.href = blobUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+
+        showSlipToast(
+          currentLang === 'en'
+            ? `✓ Saved as ${ext.toUpperCase()}! Tap Order on WhatsApp to send it to Stitch House.`
+            : `✓ ${ext.toUpperCase()} సేవ్ అయింది! స్టిచ్ హౌస్‌కు పంపడానికి WhatsApp లో ఆర్డర్ చేయండి నొక్కండి.`
+        );
+      } catch (err) {
+        window.print();
+      }
+    }
+
+    function openVenkataLakshmiWhatsApp(e) {
+      if (!latestSlipData) return true;
+      const waUrl = buildWhatsAppHref(latestSlipData.est, latestSlipData.refNo, latestSlipData.dateStr);
+      const isInIframe = window.self !== window.top;
+      if (isInIframe) {
+        e.preventDefault();
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        return false;
+      }
+      return true;
+    }
+
+    async function shareSlipViaSystem() {
+      if (!latestSlipData) return;
+      const text = buildWhatsAppMessageText(latestSlipData.est, latestSlipData.refNo, latestSlipData.dateStr);
+      try {
+        const canvas = await renderSlipCanvas();
+        if (canvas && navigator.share && navigator.canShare) {
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+          const file = new File([blob], `StitchHouse-Slip-${latestSlipData.refNo}.png`, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: `Stitch House Slip ${latestSlipData.refNo}`,
+              text: text,
+              files: [file]
+            });
+            return;
+          }
+        }
+      } catch (err) {
+        // User cancelled or unsupported
+      }
+      downloadSlipImage('png');
+    }
+
+    function renderFitPoints() {
+      const container = document.getElementById('fitPointsList');
+      container.innerHTML = fitPointsData.map((pt, idx) => {
+        const isActive = idx === activeFitIndex;
+        const title = currentLang === 'en' ? pt.enTitle : pt.teTitle;
+        return `
+          <button type="button" onclick="selectFitPoint(${idx})" class="text-left p-4 rounded-xl border transition ${
+            isActive
+              ? 'bg-silk-maroon text-silk-ivory border-silk-gold shadow-md'
+              : 'bg-white text-silk-ink border-silk-sand hover:border-silk-maroon'
+          }">
+            <span class="text-xs font-bold block mb-1 ${isActive ? 'text-silk-goldLight' : 'text-silk-maroon'}">POINT ${pt.num}</span>
+            <span class="font-serif text-lg font-bold leading-snug block">${title}</span>
+          </button>
+        `;
+      }).join('');
+
+      const activePt = fitPointsData[activeFitIndex];
+      document.getElementById('fitActiveNum').textContent = activePt.num;
+      document.getElementById('fitActiveTitle').textContent = currentLang === 'en' ? activePt.enTitle : activePt.teTitle;
+      document.getElementById('fitActiveDesc').textContent = currentLang === 'en' ? activePt.enDesc : activePt.teDesc;
+    }
+
+    function selectFitPoint(idx) {
+      activeFitIndex = idx;
+      renderFitPoints();
+    }
+
+    document.getElementById('slipModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeEstimateSlip();
+      }
+    });
+
+    function renderGallery() {
+      if (!GALLERY_IMAGES.length) return;
+      document.getElementById('gallery').classList.remove('hidden');
+      document.getElementById('galleryGrid').innerHTML = GALLERY_IMAGES.map(g =>
+        `<img src="${g.src}" alt="${g.alt || 'Stitch House tailoring work'}" loading="lazy" class="w-full aspect-square object-cover rounded-xl zari-border shadow-card" />`
+      ).join('');
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !document.getElementById('slipModal').classList.contains('hidden')) closeEstimateSlip();
+    });
+
+    // Offer one-tap "Share to WhatsApp" first on phones that can share image files
+    try {
+      const probe = new File([''], 'a.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [probe] })) {
+        const saveGrid = document.querySelector('#slipModalActions .grid');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.onclick = shareSlipViaSystem;
+        b.className = 'w-full py-3 px-4 rounded-xl bg-silk-maroon hover:bg-silk-wine text-silk-ivory font-bold text-sm shadow-md transition';
+        b.innerHTML = '📤 <span data-i18n="btnShareFile">Share Image File</span>';
+        saveGrid.parentNode.insertBefore(b, saveGrid);
+      }
+    } catch (err) { /* sharing not supported */ }
+
+
+    // ===== Settings you can edit =====
+    const SITE_URL = 'https://karunkumargedala.github.io/stitch-house-/';
+    // Real customer reviews only: { name: 'Sravani', text: 'Blouse fitted perfectly.', stars: 5 }
+    const REVIEWS = [];
+    const GOOGLE_REVIEW_URL = ''; // paste your Google review link here
+    // Published Google Sheet CSV (columns: slip,status,ready_date,note). Leave '' to use WhatsApp only.
+    const ORDER_SHEET_CSV_URL = '';
+    const FESTIVAL_NOTICE = {
+      enabled: true, until: '2027-01-14',
+      en: 'Festival season: please place Sankranti orders early. 24-hour express slots are limited.',
+      te: 'పండుగ సీజన్: దయచేసి సంక్రాంతి ఆర్డర్లను ముందుగానే ఇవ్వండి. 24 గంటల ఎక్స్‌ప్రెస్ స్లాట్లు పరిమితం.'
+    };
+
+    Object.assign(i18nStrings.en, {
+      navTrack: 'Track Order', revTitle: 'What Our Customers Say', revGoogleBtn: 'Review us on Google',
+      trkTitle: 'Track Your Order', trkSub: 'Enter the slip number from your estimate (e.g., SH-20261128-143205).',
+      trkBtn: 'Check Status', trkWaBtn: 'Ask on WhatsApp', qrTitle: 'Scan & Share',
+      qrSub: 'Scan to open our website or chat with us on WhatsApp.', qrSiteLbl: 'Our Website',
+      qrWaLbl: 'WhatsApp Chat', qrDownload: 'Download QR', visitorsLbl: 'visitors', festivalText: FESTIVAL_NOTICE.en
+    });
+    Object.assign(i18nStrings.te, {
+      navTrack: 'ఆర్డర్ స్టేటస్', revTitle: 'మా కస్టమర్ల మాట', revGoogleBtn: 'Google లో రివ్యూ ఇవ్వండి',
+      trkTitle: 'మీ ఆర్డర్ స్టేటస్ చూడండి', trkSub: 'మీ స్లిప్ నంబర్ ఇవ్వండి (ఉదా: SH-20261128-143205).',
+      trkBtn: 'స్టేటస్ చూడండి', trkWaBtn: 'WhatsApp లో అడగండి', qrTitle: 'స్కాన్ చేసి షేర్ చేయండి',
+      qrSub: 'మా వెబ్‌సైట్ చూడటానికి లేదా WhatsApp లో మాట్లాడటానికి స్కాన్ చేయండి.', qrSiteLbl: 'మా వెబ్‌సైట్',
+      qrWaLbl: 'WhatsApp చాట్', qrDownload: 'QR డౌన్‌లోడ్', visitorsLbl: 'సందర్శకులు', festivalText: FESTIVAL_NOTICE.te
+    });
+
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function renderReviews() {
+      if (GOOGLE_REVIEW_URL) {
+        const b = document.getElementById('googleReviewBtn');
+        b.href = GOOGLE_REVIEW_URL; b.classList.remove('hidden');
+      }
+      if (!REVIEWS.length && !GOOGLE_REVIEW_URL) return;
+      document.getElementById('reviews').classList.remove('hidden');
+      document.getElementById('reviewsGrid').innerHTML = REVIEWS.map(r => `
+        <figure class="bg-white rounded-2xl p-5 zari-border shadow-card">
+          <div class="text-silk-gold mb-2" aria-label="${Number(r.stars) || 5} stars">${'★'.repeat(Math.min(5, Number(r.stars) || 5))}</div>
+          <blockquote class="text-sm text-silk-ink leading-relaxed">${esc(r.text)}</blockquote>
+          <figcaption class="text-xs font-bold text-silk-maroon mt-3">— ${esc(r.name)}</figcaption>
+        </figure>`).join('');
+    }
+
+    function showFestivalNotice() {
+      const f = FESTIVAL_NOTICE;
+      if (!f.enabled || new Date() > new Date(f.until + 'T23:59:59')) return;
+      try { if (sessionStorage.getItem('sh_fest_closed')) return; } catch (e) {}
+      const bar = document.createElement('div');
+      bar.id = 'festivalBar';
+      bar.className = 'bg-silk-gold text-silk-deep text-xs sm:text-sm font-semibold text-center py-2 pl-4 pr-10 relative';
+      bar.innerHTML = '🎉 <span data-i18n="festivalText"></span><button type="button" aria-label="Close" class="absolute right-3 top-1/2 -translate-y-1/2 font-bold">✕</button>';
+      bar.querySelector('[data-i18n]').innerHTML = i18nStrings[currentLang].festivalText;
+      bar.querySelector('button').onclick = () => { bar.remove(); try { sessionStorage.setItem('sh_fest_closed', '1'); } catch (e) {} };
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+
+    function parseCSV(t) {
+      const rows = []; let row = [], cell = '', q = false;
+      for (let i = 0; i < t.length; i++) {
+        const c = t[i];
+        if (q) { if (c === '"' && t[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+        else if (c === '"') q = true;
+        else if (c === ',') { row.push(cell); cell = ''; }
+        else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+        else cell += c;
+      }
+      if (cell || row.length) { row.push(cell); rows.push(row); }
+      return rows;
+    }
+
+    function saveOrder() {
+      if (!window.SH_DB || !latestSlipData) return;
+      const { est, refNo } = latestSlipData, ts = firebase.firestore.FieldValue.serverTimestamp();
+      const b = SH_DB.batch();
+      b.set(SH_DB.collection('orders').doc(refNo), {
+        name: est.custName.slice(0, 80), phone: est.custPhone.slice(0, 15), notes: (est.custNotes || '').slice(0, 300),
+        items: JSON.stringify(est.items).slice(0, 1500), total: est.total, delivery: String(est.deliverySpeed || ''),
+        status: 'New', createdAt: ts });
+      b.set(SH_DB.collection('status').doc(refNo), { status: 'New', ready: '', note: '' });
+      b.commit().catch(() => { /* WhatsApp message still reaches the owner */ });
+    }
+
+    function trkWaLink() {
+      const id = document.getElementById('trkInput').value.trim().toUpperCase();
+      const msg = `Namaste, please share the status of my Stitch House order. Slip No: ${id || '(not entered)'}`;
+      document.getElementById('trkWaBtn').href = `https://wa.me/${STUDIO_WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    async function trackOrder() {
+      const en = currentLang === 'en';
+      const box = document.getElementById('trkResult');
+      const id = document.getElementById('trkInput').value.trim().toUpperCase();
+      box.classList.remove('hidden');
+      if (!id) { box.textContent = en ? 'Please enter your slip number.' : 'దయచేసి స్లిప్ నంబర్ ఇవ్వండి.'; return; }
+      box.textContent = en ? 'Checking…' : 'చూస్తున్నాము…';
+      try {
+        if (window.SH_DB) {
+          const d = await SH_DB.collection('status').doc(id).get();
+          if (!d.exists) throw new Error('none');
+          const v = d.data();
+          box.innerHTML = `<span class="text-silk-maroon text-base">${esc(v.status)}</span>` +
+            (v.ready ? `<br><span class="text-silk-muted font-medium">${en ? 'Ready by' : 'సిద్ధమయ్యే తేదీ'}: ${esc(v.ready)}</span>` : '') +
+            (v.note ? `<br><span class="text-silk-muted font-medium">${esc(v.note)}</span>` : '');
+          return;
+        }
+        const res = await fetch(ORDER_SHEET_CSV_URL + (ORDER_SHEET_CSV_URL.includes('?') ? '&' : '?') + 't=' + Date.now());
+        if (!res.ok) throw new Error('bad response');
+        const rows = parseCSV(await res.text()).slice(1);
+        const hit = rows.find(r => (r[0] || '').trim().toUpperCase() === id);
+        if (!hit) { box.textContent = en ? 'Slip number not found yet. Please ask us on WhatsApp.' : 'ఈ స్లిప్ నంబర్ ఇంకా కనిపించలేదు. WhatsApp లో అడగండి.'; return; }
+        const [, status, ready, note] = hit.map(x => (x || '').trim());
+        box.innerHTML = `<span class="text-silk-maroon text-base">${esc(status || '—')}</span>` +
+          (ready ? `<br><span class="text-silk-muted font-medium">${en ? 'Ready by' : 'సిద్ధమయ్యే తేదీ'}: ${esc(ready)}</span>` : '') +
+          (note ? `<br><span class="text-silk-muted font-medium">${esc(note)}</span>` : '');
+      } catch (e) {
+        box.textContent = en ? 'Could not check right now. Please ask us on WhatsApp.' : 'ఇప్పుడు చెక్ చేయలేకపోయాము. WhatsApp లో అడగండి.';
+      }
+    }
+
+    function setupOrderStatus() {
+      const input = document.getElementById('trkInput');
+      try { input.value = localStorage.getItem('sh_last_slip') || ''; } catch (e) {}
+      input.addEventListener('input', trkWaLink);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter' && (ORDER_SHEET_CSV_URL || window.SH_DB)) trackOrder(); });
+      document.getElementById('directWhatsAppBtn').addEventListener('click', saveOrder);
+      if (!ORDER_SHEET_CSV_URL && !window.SH_DB) document.getElementById('trkCheckBtn').classList.add('hidden');
+      document.getElementById('trkWaBtn').parentElement.classList.toggle('grid-cols-2', !!(ORDER_SHEET_CSV_URL || window.SH_DB));
+      trkWaLink();
+    }
+
+    function setupQR() {
+      if (typeof QRCode === 'undefined') { document.getElementById('qr').classList.add('hidden'); return; }
+      [['qrSite', SITE_URL], ['qrWa', 'https://wa.me/' + STUDIO_WA_NUMBER]].forEach(([id, text]) => {
+        const el = document.getElementById(id); el.innerHTML = '';
+        new QRCode(el, { text, width: 512, height: 512, correctLevel: QRCode.CorrectLevel.M });
+      });
+    }
+
+    function downloadQR(id, filename) {
+      const c = document.querySelector('#' + id + ' canvas'); if (!c) return;
+      const m = 48, out = document.createElement('canvas');
+      out.width = c.width + 2 * m; out.height = c.height + 2 * m;
+      const x = out.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, out.width, out.height); x.drawImage(c, m, m);
+      out.toBlob(b => { const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); }, 'image/png');
+    }
+
+    // Visitor counter (free Abacus counting service). Hidden if the service is unreachable.
+    async function setupVisitorCounter() {
+      const base = 'https://abacus.jasoncameron.dev/', path = 'stitchhouse-gokavaram/visits';
+      const today = new Date().toISOString().slice(0, 10);
+      let counted = false;
+      try { counted = localStorage.getItem('sh_visit_day') === today; } catch (e) {}
+      try {
+        const res = await fetch(base + (counted ? 'get/' : 'hit/') + path);
+        if (!res.ok) return;
+        const v = (await res.json()).value;
+        if (typeof v !== 'number') return;
+        try { localStorage.setItem('sh_visit_day', today); } catch (e) {}
+        document.getElementById('visitorCount').textContent = v.toLocaleString('en-IN');
+        document.getElementById('visitorBox').classList.remove('hidden');
+      } catch (e) { /* counter unavailable */ }
+    }
+
+    window.addEventListener('load', () => { setupQR(); setupVisitorCounter(); });
+    renderReviews();
+    window.addEventListener('load', setupOrderStatus);
+    showFestivalNotice();
+
+    // Initialize
+    renderGallery();
+    renderServices();
+    populateGarmentDropdown();
+    renderFitPoints();
+    updateLiveSummary();
+  </script>
+</body>
+</html>
