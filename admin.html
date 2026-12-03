@@ -22,7 +22,7 @@ a{color:var(--m);font-weight:600}.hide{display:none}.tabs{display:flex;gap:6px;o
 select,input,textarea{background:#fff}.dv{background:#faf3e3;border:1px solid #ecd9a8;border-radius:12px;padding:10px;margin-top:10px}.dv input,.dv select{margin-top:6px}
 .sum{background:#eef7f0;border-radius:10px;padding:8px;margin-top:8px;font-size:13px}
 </style></head><body>
-<header><b>Vitaaran Stitch House · Admin</b><button id="out" class="alt hide" style="width:auto;padding:6px 12px">Logout</button></header>
+<header><b>Vitaaran Stitch House · Admin</b><button id="bell" class="alt hide" style="width:auto;padding:6px 12px;margin-right:6px">🔔 Alerts</button><button id="out" class="alt hide" style="width:auto;padding:6px 12px">Logout</button></header>
 <main>
 <div id="login" class="card"><h3 style="margin-top:0">Owner login</h3>
 <input id="em" type="email" placeholder="Email" autocomplete="username"><div style="height:8px"></div>
@@ -33,16 +33,19 @@ select,input,textarea{background:#fff}.dv{background:#faf3e3;border:1px solid #e
 <div class="tabs" id="tabs"></div><div id="list"></div></div>
 </main>
 <script>
-const WORK=['Accepted','Cutting','Stitching','Ready for pickup','Delivered'];let orders=[],tab='pending',svc={},booking={open:true,message:''};
+const WORK=['Accepted','Cutting','Stitching','Ready for pickup','Delivered'];let revs=[],site={},first=true,orders=[],tab='pending',svc={},booking={open:true,message:''};
 const $=id=>document.getElementById(id),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TABS=[['pending','Pending'],['all','In Progress'],['delivered','Delivered'],['rejected','Rejected'],['prices','Products'],['settings','Settings']];
+const TABS=[['pending','Pending'],['all','In Progress'],['delivered','Delivered'],['rejected','Rejected'],['prices','Products'],['reviews','Reviews'],['settings','Settings']];
 window.addEventListener('load',()=>{
  if(!window.SH_AUTH){$('msg').textContent='Firebase is not set up yet. Fill in firebase-config.js first.';return}
  $('inBtn').onclick=()=>SH_AUTH.signInWithEmailAndPassword($('em').value.trim(),$('pw').value).catch(()=>$('msg').textContent='Wrong email or password.');
  $('out').onclick=()=>SH_AUTH.signOut();
  SH_AUTH.onAuthStateChanged(u=>{$('login').classList.toggle('hide',!!u);$('app').classList.toggle('hide',!u);$('out').classList.toggle('hide',!u);
   if(!u)return;
-  SH_DB.collection('orders').orderBy('createdAt','desc').limit(300).onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>$('list').innerHTML='<div class="card">Access denied. Check the owner email in firestore.rules.</div>');
+  SH_DB.collection('orders').orderBy('createdAt','desc').limit(300).onSnapshot(s=>{if(!first)s.docChanges().forEach(c=>{if(c.type=='added'&&c.doc.data().status=='New')newAlert(c.doc.id,c.doc.data())});first=false;orders=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>$('list').innerHTML='<div class="card">Access denied. Check the owner email in firestore.rules.</div>');
+  SH_DB.collection('reviews').orderBy('createdAt','desc').onSnapshot(s=>{revs=s.docs.map(d=>({id:d.id,...d.data()}));if(tab=='reviews')render()});
+  SH_DB.collection('settings').doc('site').onSnapshot(d=>{site=d.exists?d.data():{};if(tab=='settings')render()});
+  if('Notification' in window&&Notification.permission!='granted'){$('bell').classList.remove('hide');$('bell').onclick=()=>Notification.requestPermission().then(()=>$('bell').classList.add('hide'))}
   SH_DB.collection('services').onSnapshot(s=>{svc={};s.forEach(d=>svc[d.id]=d.data());if(tab=='prices')render()});
   SH_DB.collection('settings').doc('booking').onSnapshot(d=>{if(d.exists)booking=d.data();if(tab=='settings')render()});
  });
@@ -53,7 +56,7 @@ function render(){
  $('sNew').textContent=orders.filter(pend).length;$('sWip').textContent=orders.filter(o=>['Cutting','Stitching'].includes(o.status)).length;
  $('sReady').textContent=orders.filter(o=>o.status=='Ready for pickup').length;$('sToday').textContent=orders.filter(o=>day(o)==t).length;
  $('tabs').innerHTML=TABS.map(([k,l])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';render()">${l}${k=='pending'&&orders.filter(pend).length?' ('+orders.filter(pend).length+')':''}</button>`).join('');
- if(tab=='prices')return renderPrices();if(tab=='settings')return renderSettings();
+ if(tab=='prices')return renderPrices();if(tab=='reviews')return renderReviewsTab();if(tab=='settings')return renderSettings();
  const list=orders.filter(tab=='pending'?pend:tab=='rejected'?rej:tab=='delivered'?(o=>o.status=='Delivered'):(o=>!pend(o)&&!rej(o)&&o.status!='Delivered'));
  $('list').innerHTML=(tab=='delivered'&&list.length?'<button class="alt" onclick="exportCSV()" style="margin-bottom:10px">Export delivered orders (CSV)</button>':'')+(list.map(card).join('')||`<div class="card muted">${tab=='pending'?'No pending orders.':'Nothing here yet.'}</div>`);
  list.forEach(o=>{if($('s_'+o.id))dlv(o.id)});
@@ -81,7 +84,7 @@ function dlv(id){const del=$('s_'+id).value=='Delivered',m=$('dm_'+id).value;$('
 function exportCSV(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',d=orders.filter(o=>o.status=='Delivered'),
  r=[['Slip','Name','Phone','Total','Delivery','Received by','Payment','Paid','Reference']].concat(d.map(o=>{const h=o.handover||{};return[o.id,o.name,o.phone,o.total,h.mode||'',h.by||'',h.payMethod||'',h.paidAmount??'',h.payRef||'']}));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.map(x=>x.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='delivered-orders.csv';a.click()}
-function write(id,status,ready,msg,extra){const b=SH_DB.batch();b.update(SH_DB.collection('orders').doc(id),{status,ready,msg,...(extra||{})});b.set(SH_DB.collection('status').doc(id),{status,ready,note:msg});return b.commit()}
+function write(id,status,ready,msg,extra){const b=SH_DB.batch();b.update(SH_DB.collection('orders').doc(id),{status,ready,msg,...(extra||{})});const hd=extra&&extra.handover&&extra.handover.mode?{handover:{mode:extra.handover.mode,payMethod:extra.handover.payMethod,paidAmount:extra.handover.paidAmount}}:{};b.set(SH_DB.collection('status').doc(id),{status,ready,note:msg,...hd});return b.commit()}
 function decide(id,yes){let msg='';if(!yes){msg=prompt('Reason for rejecting (the customer will see this). Leave blank for none.');if(msg===null)return}
  write(id,yes?'Accepted':'Rejected','',msg).catch(e=>alert('Could not save: '+e.message))}
 function save(id){const g=k=>$(k+'_'+id).value.trim(),status=g('s'),FV=firebase.firestore.FieldValue;let extra;
@@ -137,9 +140,19 @@ function savePrice(id){const n=$('pn_'+id).value.trim(),p=Number($('pp_'+id).val
  ref.set(data,{merge:true}).then(()=>alert(id=='new'?'Product added.':'Saved.')).catch(e=>alert('Could not save: '+e.message))}
 function delProduct(id){if(confirm('Delete this product permanently?'))SH_DB.collection('services').doc(id).delete().catch(e=>alert('Could not delete: '+e.message))}
 function renderSettings(){const on=booking.open!==false;
- $('list').innerHTML=`<div class="card"><h3 style="margin-top:0">Book Slot is <span class="tag" style="background:${on?'#cdebd9':'#f6cdd2'}">${on?'ON':'OFF'}</span></h3>
+ $('list').innerHTML=`<div class="card"><h3 style="margin-top:0">Google review link</h3><p class="muted">Paste your Google review link. A “Review us on Google” button then appears on your website.</p><input id="gl" placeholder="https://g.page/r/..." value="${esc(site.googleReview||'')}"><button style="margin-top:8px" onclick="saveGL()">Save link</button></div>`+`<div class="card"><h3 style="margin-top:0">Book Slot is <span class="tag" style="background:${on?'#cdebd9':'#f6cdd2'}">${on?'ON':'OFF'}</span></h3>
  <p class="muted">Turn OFF when you are too busy. Customers can still see prices but cannot place orders.</p>
  <input id="bm" placeholder="Message to customers (optional), e.g. Back on 15 Jan" value="${esc(booking.message||'')}">
  <button class="${on?'no':'ok'}" style="margin-top:8px" onclick="setBooking(${!on})">${on?'Pause bookings':'Resume bookings'}</button></div>`}
+function saveGL(){const v=$('gl').value.trim();if(v&&!/^https:\/\//.test(v))return alert('The link must start with https://');SH_DB.collection('settings').doc('site').set({googleReview:v},{merge:true}).then(()=>alert('Saved.')).catch(e=>alert('Could not save: '+e.message))}
+function renderReviewsTab(){$('list').innerHTML=`<div class="card"><h3 style="margin-top:0">＋ Add a customer review</h3><p class="muted">Add only real reviews from your customers.</p>
+ <input id="rn" placeholder="Customer name (e.g. Sravani)"><select id="rs" style="margin-top:8px"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option></select>
+ <textarea id="rt" rows="3" maxlength="300" placeholder="What the customer said" style="width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid #d9cdb8;font:inherit"></textarea>
+ <button style="margin-top:8px" onclick="addReview()">Add review</button></div>`+(revs.map(r=>`<div class="card"><div style="color:#C59B3B">${'★'.repeat(Number(r.stars)||5)}</div><div>${esc(r.text)}</div><div class="muted">— ${esc(r.name)}</div><button class="no" style="margin-top:8px" onclick="delReview('${esc(r.id)}')">Delete</button></div>`).join('')||'<div class="card muted">No reviews yet.</div>')}
+function addReview(){const name=$('rn').value.trim(),text=$('rt').value.trim();if(!name||!text)return alert('Enter the customer name and review.');
+ SH_DB.collection('reviews').add({name:name.slice(0,60),text:text.slice(0,300),stars:Number($('rs').value),createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(e=>alert('Could not save: '+e.message))}
+function delReview(id){if(confirm('Delete this review?'))SH_DB.collection('reviews').doc(id).delete()}
+function newAlert(id,o){document.title='🔔 New order '+id;try{const c=new (window.AudioContext||window.webkitAudioContext)(),g=c.createGain(),x=c.createOscillator();x.connect(g);g.connect(c.destination);g.gain.value=.2;x.frequency.value=880;x.start();x.stop(c.currentTime+.4)}catch(e){}
+ try{if(Notification.permission=='granted')new Notification('New order '+id,{body:(o.name||'')+' · ₹'+(o.total||'')})}catch(e){}}
 function setBooking(open){SH_DB.collection('settings').doc('booking').set({open,message:$('bm').value.trim()}).catch(e=>alert('Could not save: '+e.message))}
 </script></body></html>

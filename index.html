@@ -1518,6 +1518,20 @@
       }).catch(() => {});
     }
 
+    // Free email alert for new orders via EmailJS (emailjs.com). Leave empty to turn off.
+    const EMAILJS_CONFIG = { publicKey: '', serviceId: '', templateId: '' };
+    function sendOwnerEmail(est, refNo) {
+      const c = EMAILJS_CONFIG;
+      if (!c.publicKey || !c.serviceId || !c.templateId || window._emailedSlip === refNo) return;
+      window._emailedSlip = refNo;
+      fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ service_id: c.serviceId, template_id: c.templateId, user_id: c.publicKey, template_params: {
+          slip: refNo, name: est.custName, phone: est.custPhone, total: est.total, notes: est.custNotes || '',
+          items: est.items.map(i => `${i.labelEn} - Rs.${i.amount}`).join('\n') } })
+      }).catch(() => {});
+    }
+
     function saveOrder() {
       emailOwner();
       if (!window.SH_DB || !latestSlipData) return;
@@ -1529,6 +1543,7 @@
         status: 'New', createdAt: ts });
       b.set(SH_DB.collection('status').doc(refNo), { status: 'New', ready: '', note: '' });
       b.commit().catch(() => { /* WhatsApp message still reaches the owner */ });
+      sendOwnerEmail(est, refNo);
     }
 
     function trkWaLink() {
