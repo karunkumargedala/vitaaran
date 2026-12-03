@@ -17,6 +17,10 @@ button{background:var(--m);color:#fff;border:0;font-weight:700;cursor:pointer}bu
 .stat{background:#fff;border:1px solid #e6dccb;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:22px;color:var(--m)}
 .tag{display:inline-block;background:#f3e7c9;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}.muted{color:#7a6a6e;font-size:13px}
 a{color:var(--m);font-weight:600}.hide{display:none}.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.tabs button{width:auto;white-space:nowrap;background:#fff;color:var(--m);border:1px solid var(--m)}.tabs button.on{background:var(--m);color:#fff}.ok{background:#1a7f4b}.no{background:#b00020}#msg{color:#b00020;font-size:13px;margin-top:8px}
+.card{box-shadow:0 2px 8px rgba(92,22,40,.08);border-left:5px solid var(--g)}header{box-shadow:0 2px 10px rgba(0,0,0,.2);z-index:5}
+.stat{box-shadow:0 1px 4px rgba(92,22,40,.08)}.tabs button{border-radius:99px;padding:8px 16px}.tag{font-size:12px}
+select,input,textarea{background:#fff}.dv{background:#faf3e3;border:1px solid #ecd9a8;border-radius:12px;padding:10px;margin-top:10px}.dv input,.dv select{margin-top:6px}
+.sum{background:#eef7f0;border-radius:10px;padding:8px;margin-top:8px;font-size:13px}
 </style></head><body>
 <header><b>Vitaaran Stitch House · Admin</b><button id="out" class="alt hide" style="width:auto;padding:6px 12px">Logout</button></header>
 <main>
@@ -31,7 +35,7 @@ a{color:var(--m);font-weight:600}.hide{display:none}.tabs{display:flex;gap:6px;o
 <script>
 const WORK=['Accepted','Cutting','Stitching','Ready for pickup','Delivered'];let orders=[],tab='pending',svc={},booking={open:true,message:''};
 const $=id=>document.getElementById(id),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TABS=[['pending','Pending'],['all','All Orders'],['rejected','Rejected'],['prices','Products'],['settings','Settings']];
+const TABS=[['pending','Pending'],['all','In Progress'],['delivered','Delivered'],['rejected','Rejected'],['prices','Products'],['settings','Settings']];
 window.addEventListener('load',()=>{
  if(!window.SH_AUTH){$('msg').textContent='Firebase is not set up yet. Fill in firebase-config.js first.';return}
  $('inBtn').onclick=()=>SH_AUTH.signInWithEmailAndPassword($('em').value.trim(),$('pw').value).catch(()=>$('msg').textContent='Wrong email or password.');
@@ -50,22 +54,45 @@ function render(){
  $('sReady').textContent=orders.filter(o=>o.status=='Ready for pickup').length;$('sToday').textContent=orders.filter(o=>day(o)==t).length;
  $('tabs').innerHTML=TABS.map(([k,l])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';render()">${l}${k=='pending'&&orders.filter(pend).length?' ('+orders.filter(pend).length+')':''}</button>`).join('');
  if(tab=='prices')return renderPrices();if(tab=='settings')return renderSettings();
- const list=orders.filter(tab=='pending'?pend:tab=='rejected'?rej:o=>!pend(o)&&!rej(o));
- $('list').innerHTML=list.map(card).join('')||`<div class="card muted">${tab=='pending'?'No pending orders.':'Nothing here yet.'}</div>`;
+ const list=orders.filter(tab=='pending'?pend:tab=='rejected'?rej:tab=='delivered'?(o=>o.status=='Delivered'):(o=>!pend(o)&&!rej(o)&&o.status!='Delivered'));
+ $('list').innerHTML=(tab=='delivered'&&list.length?'<button class="alt" onclick="exportCSV()" style="margin-bottom:10px">Export delivered orders (CSV)</button>':'')+(list.map(card).join('')||`<div class="card muted">${tab=='pending'?'No pending orders.':'Nothing here yet.'}</div>`);
+ list.forEach(o=>{if($('s_'+o.id))dlv(o.id)});
 }
-function card(o){const wa=p=>'91'+String(p).replace(/\D/g,'').slice(-10),id=esc(o.id);let it='';
+const STC={New:'#fde9b8',Accepted:'#d6e8ff',Cutting:'#e8dcff',Stitching:'#e8dcff','Ready for pickup':'#cdebd9',Delivered:'#b8e0c4',Rejected:'#f6cdd2'};
+function card(o){const wa=p=>'91'+String(p).replace(/\D/g,'').slice(-10),id=esc(o.id),h=o.handover||{};let it='';
  try{it=JSON.parse(o.items).map(i=>typeof i=='object'?Object.values(i).join(' · '):i).join('<br>')}catch(e){it=esc(o.items)}
- const top=`<div style="display:flex;justify-content:space-between"><b>${id}</b><span class="tag">${esc(o.status)}</span></div>
+ const sum=o.status=='Delivered'&&h.mode?`<div class="sum">✅ ${h.mode=='door'?'Door delivery':'Customer pickup'}${h.by?' · '+esc(h.by):''}${h.phone?' · '+esc(h.phone):''}<br>💰 ${h.payMethod=='online'?'Online':'Cash'} · ₹${esc(h.paidAmount)}${h.payRef?' · Ref '+esc(h.payRef):''}${h.at?' · '+h.at.toDate().toLocaleDateString('en-IN'):''}</div>`:'';
+ const top=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px;letter-spacing:1px">${id}</b><span class="tag" style="background:${STC[o.status]||'#eee'}">${esc(o.status)}</span></div>
  <div style="margin:6px 0"><b>${esc(o.name)}</b> · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a> · <a target="_blank" href="https://wa.me/${wa(o.phone)}">WhatsApp</a></div>
  <div class="muted">${it}</div>${o.notes?`<div class="muted">Note: ${esc(o.notes)}</div>`:''}
- <div style="margin-top:6px"><b>₹${esc(o.total)}</b> · <span class="muted">${esc(o.delivery||'')} · ${o.createdAt?o.createdAt.toDate().toLocaleString('en-IN'):''}</span></div>`;
- if(pend(o)||rej(o))return `<div class="card">${top}<div class="row"><button class="ok" onclick="decide('${id}',true)">Accept</button>${rej(o)?'':`<button class="no" onclick="decide('${id}',false)">Reject</button>`}</div></div>`;
- return `<div class="card">${top}<div class="row"><select id="s_${id}">${WORK.map(s=>`<option ${s==o.status?'selected':''}>${s}</option>`).join('')}</select><input id="d_${id}" placeholder="Ready date" value="${esc(o.ready||'')}"></div>
+ <div style="margin-top:6px"><b>₹${esc(o.total)}</b> · <span class="muted">${esc(o.delivery||'')} · ${o.createdAt?o.createdAt.toDate().toLocaleString('en-IN'):''}</span></div>${sum}`;
+ if(pend(o)||rej(o))return `<div class="card" style="border-left-color:${STC[o.status]}">${top}<div class="row"><button class="ok" onclick="decide('${id}',true)">Accept</button>${rej(o)?'':`<button class="no" onclick="decide('${id}',false)">Reject</button>`}</div></div>`;
+ return `<div class="card" style="border-left-color:${STC[o.status]||'#C59B3B'}">${top}<div class="row"><select id="s_${id}" onchange="dlv('${id}')">${WORK.map(s=>`<option ${s==o.status?'selected':''}>${s}</option>`).join('')}</select><input id="d_${id}" placeholder="Ready date" value="${esc(o.ready||'')}"></div>
+ <div id="dv_${id}" class="dv hide"><b>Delivery &amp; payment details</b>
+  <select id="dm_${id}" onchange="dlv('${id}')"><option value="">How was it delivered?</option><option value="door" ${h.mode=='door'?'selected':''}>Door delivery</option><option value="pickup" ${h.mode=='pickup'?'selected':''}>Customer pickup</option></select>
+  <input id="db_${id}" value="${esc(h.by||'')}"><input id="dp_${id}" placeholder="Phone of person picking up (optional)" value="${esc(h.phone||'')}">
+  <select id="dy_${id}" onchange="dlv('${id}')"><option value="">Payment method</option><option value="cash" ${h.payMethod=='cash'?'selected':''}>Cash</option><option value="online" ${h.payMethod=='online'?'selected':''}>Online (UPI / card)</option></select>
+  <input id="dr_${id}" placeholder="Transaction / UPI reference (optional)" value="${esc(h.payRef||'')}">
+  <input id="da_${id}" type="number" min="0" placeholder="Amount received ₹" value="${h.paidAmount??o.total??''}"></div>
  <input id="n_${id}" placeholder="Message to customer (optional)" value="${esc(o.msg||'')}" style="margin-top:8px"><button style="margin-top:8px" onclick="save('${id}')">Save update</button></div>`}
-function write(id,status,ready,msg){const b=SH_DB.batch();b.update(SH_DB.collection('orders').doc(id),{status,ready,msg});b.set(SH_DB.collection('status').doc(id),{status,ready,note:msg});return b.commit()}
+function dlv(id){const del=$('s_'+id).value=='Delivered',m=$('dm_'+id).value;$('dv_'+id).classList.toggle('hide',!del);
+ $('db_'+id).classList.toggle('hide',!m);$('db_'+id).placeholder=m=='pickup'?'Picked up by (name)':'Delivered to (name / address note, optional)';
+ $('dp_'+id).classList.toggle('hide',m!='pickup');$('dr_'+id).classList.toggle('hide',$('dy_'+id).value!='online')}
+function exportCSV(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',d=orders.filter(o=>o.status=='Delivered'),
+ r=[['Slip','Name','Phone','Total','Delivery','Received by','Payment','Paid','Reference']].concat(d.map(o=>{const h=o.handover||{};return[o.id,o.name,o.phone,o.total,h.mode||'',h.by||'',h.payMethod||'',h.paidAmount??'',h.payRef||'']}));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.map(x=>x.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='delivered-orders.csv';a.click()}
+function write(id,status,ready,msg,extra){const b=SH_DB.batch();b.update(SH_DB.collection('orders').doc(id),{status,ready,msg,...(extra||{})});b.set(SH_DB.collection('status').doc(id),{status,ready,note:msg});return b.commit()}
 function decide(id,yes){let msg='';if(!yes){msg=prompt('Reason for rejecting (the customer will see this). Leave blank for none.');if(msg===null)return}
  write(id,yes?'Accepted':'Rejected','',msg).catch(e=>alert('Could not save: '+e.message))}
-function save(id){const g=k=>$(k+'_'+id).value.trim();write(id,g('s'),g('d'),g('n')).then(()=>alert('Saved. The customer can now see this status.')).catch(e=>alert('Could not save: '+e.message))}
+function save(id){const g=k=>$(k+'_'+id).value.trim(),status=g('s'),FV=firebase.firestore.FieldValue;let extra;
+ if(status=='Delivered'){const mode=g('dm'),pay=g('dy'),by=g('db'),amt=g('da');
+  if(!mode)return alert('Select how the order was delivered.');
+  if(mode=='pickup'&&!by)return alert('Enter the name of the person who picked up the order.');
+  if(!pay)return alert('Select the payment method.');
+  if(amt===''||!(Number(amt)>=0))return alert('Enter the amount received.');
+  extra={handover:{mode,by,phone:mode=='pickup'?g('dp'):'',payMethod:pay,payRef:pay=='online'?g('dr'):'',paidAmount:Number(amt),at:FV.serverTimestamp()}}}
+ else extra={handover:FV.delete()};
+ write(id,status,g('d'),g('n'),extra).then(()=>alert('Saved. The customer can now see this status.')).catch(e=>alert('Could not save: '+e.message))}
 const CATS=[['blouse','Blouses'],['ethnic','Suits, Lehengas & Kids'],['saree','Saree & Alterations']],LR={lining_blouse:80,bridal_maggam:80,salwar_suit:180,anarkali:250,lehenga:250,kids_ethnic:120};
 const PRESETS=['Lining','Fall','Lace','Piping','Padded cups','Latkans','Hooks & eyes'],SLOTS=3,NR=PRESETS.length+SLOTS;
 const inp='width:100%;padding:10px;border-radius:10px;border:1px solid #d9cdb8;font:inherit';
