@@ -1052,19 +1052,20 @@
         amount: baseSubtotal
       });
 
+      const nt = service.liningNote ? ' – Note: ' + service.liningNote : '';
       if (service.hasLiningOption) {
         if (liningSource === 'studio') {
-          const liningRate = LINING_RATES[service.id] || LINING_CLOTH_RATE;
+          const liningRate = LINING_RATES[service.id] ?? LINING_CLOTH_RATE;
           const liningTotal = liningRate * qty;
           items.push({
-            labelEn: `Cotton Lining Cloth by Vitaaran Stitch House (₹${liningRate} × ${qty})`,
-            labelTe: `Vitaaran Stitch House కాటన్ లైనింగ్ క్లాత్ (₹${liningRate} × ${qty})`,
+            labelEn: `Cotton Lining Cloth by Vitaaran Stitch House (₹${liningRate} × ${qty})${nt}`,
+            labelTe: `Vitaaran Stitch House కాటన్ లైనింగ్ క్లాత్ (₹${liningRate} × ${qty})${nt}`,
             amount: liningTotal
           });
         } else {
           items.push({
-            labelEn: 'Lining Cloth: Provided by Customer',
-            labelTe: 'లైనింగ్ క్లాత్: కస్టమర్ ఇస్తారు',
+            labelEn: 'Lining Cloth: Provided by Customer' + nt,
+            labelTe: 'లైనింగ్ క్లాత్: కస్టమర్ ఇస్తారు' + nt,
             amount: 0
           });
         }
@@ -1095,7 +1096,8 @@
       }
 
       document.querySelectorAll('#customOptWrap input:checked').forEach(c => {
-        const pr = Number(c.dataset.price) || 0, t = `${c.dataset.label} (₹${pr} × ${qty})`;
+        const pr = Number(c.dataset.price) || 0, n2 = c.dataset.note ? ' – Note: ' + c.dataset.note : '';
+        const t = pr ? `${c.dataset.label} (₹${pr} × ${qty})${n2}` : `${c.dataset.label} (No extra charge)${n2}`;
         items.push({ labelEn: t, labelTe: t, amount: pr * qty });
       });
 
@@ -1124,7 +1126,7 @@
 
     function updateLiveSummary() {
       const est = calculateEstimate();
-      const lr = LINING_RATES[est.service.id] || LINING_CLOTH_RATE;
+      const lr = LINING_RATES[est.service.id] ?? LINING_CLOTH_RATE;
       const liningSub = document.querySelector('[data-i18n="optStudioLiningSub"]');
       if (liningSub) liningSub.textContent = currentLang === 'en'
         ? `Cotton lining cloth (+₹${lr} / piece)` : `కాటన్ లైనింగ్ క్లాత్ (+₹${lr} / ఒకటికి)`;
@@ -1608,7 +1610,10 @@
         w = document.createElement('div'); w.id = 'customOptWrap'; w.className = grid.className + ' mt-2';
         grid.insertAdjacentElement('afterend', w);
       }
-      w.innerHTML = (service.options || []).map(o => `<label class="flex items-center justify-between p-3 rounded-xl border border-silk-sand bg-white cursor-pointer hover:border-silk-maroon"><span class="flex items-center gap-2"><input type="checkbox" data-label="${esc(o.label)}" data-price="${Number(o.price) || 0}" onchange="updateLiveSummary()" /><span class="text-sm font-semibold">${esc(o.label)}</span></span><span class="text-xs font-bold text-silk-maroon">+₹${Number(o.price) || 0}</span></label>`).join('');
+      w.innerHTML = (service.options || []).map(o => {
+        const pr = Number(o.price) || 0;
+        return `<label class="flex items-center justify-between gap-2 p-3 rounded-xl border border-silk-sand bg-white cursor-pointer hover:border-silk-maroon"><span class="flex items-start gap-2"><input type="checkbox" class="mt-1" data-label="${esc(o.label)}" data-price="${pr}" data-note="${esc(o.note || '')}" onchange="updateLiveSummary()" /><span><span class="text-sm font-semibold">${esc(o.label)}</span>${o.note ? `<span class="block text-[11px] text-silk-muted">${esc(o.note)}</span>` : ''}</span></span><span class="text-xs font-bold text-silk-maroon whitespace-nowrap">${pr ? '+₹' + pr : 'Free'}</span></label>`;
+      }).join('');
     }
 
     function showBookingClosed(scroll = true) {
@@ -1642,7 +1647,11 @@
           if (typeof o.urgentExtra === 'number') x.urgentExtra = o.urgentExtra;
           if (o.nameEn) x.en.name = o.nameEn;
           if (o.nameTe) x.te.name = o.nameTe;
-          if (typeof o.lining === 'number') { x.hasLiningOption = o.lining > 0; if (o.lining > 0) LINING_RATES[x.id] = o.lining; }
+          const liningOn = o.liningOn ?? (typeof o.lining === 'number' ? o.lining > 0 : undefined);
+          if (liningOn !== undefined) {
+            x.hasLiningOption = liningOn; x.liningNote = o.liningNote || '';
+            if (typeof o.lining === 'number') LINING_RATES[x.id] = o.lining;
+          }
           x.options = Array.isArray(o.options) ? o.options : [];
           ['en', 'te'].forEach(l => { if (x[l].tag) x[l].tag = x[l].tag.replace(/₹\d+/, '₹' + x.price); });
         });

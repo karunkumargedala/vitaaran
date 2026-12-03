@@ -67,25 +67,42 @@ function decide(id,yes){let msg='';if(!yes){msg=prompt('Reason for rejecting (th
  write(id,yes?'Accepted':'Rejected','',msg).catch(e=>alert('Could not save: '+e.message))}
 function save(id){const g=k=>$(k+'_'+id).value.trim();write(id,g('s'),g('d'),g('n')).then(()=>alert('Saved. The customer can now see this status.')).catch(e=>alert('Could not save: '+e.message))}
 const CATS=[['blouse','Blouses'],['ethnic','Suits, Lehengas & Kids'],['saree','Saree & Alterations']],LR={lining_blouse:80,bridal_maggam:80,salwar_suit:180,anarkali:250,lehenga:250,kids_ethnic:120};
-const optText=o=>(o||[]).map(x=>x.label+' | '+x.price).join('\n');
-const fields=(k,v)=>`<input id="pn_${k}" placeholder="Product name (English)" value="${esc(v.name)}">
+const PRESETS=['Lining','Fall','Lace','Piping','Padded cups','Latkans','Hooks & eyes'],SLOTS=3,NR=PRESETS.length+SLOTS;
+const inp='width:100%;padding:10px;border-radius:10px;border:1px solid #d9cdb8;font:inherit';
+function addonRows(k,o,s){
+ const opts=(o.options||[]),extra=opts.filter(x=>!PRESETS.includes(x.label));let h='';
+ for(let i=0;i<NR;i++){let name=i<PRESETS.length?PRESETS[i]:(extra[i-PRESETS.length]||{}).label||'',on=false,amt=0,req=0,note='';
+  if(i==0){on=o.liningOn??(o.lining!==undefined?o.lining>0:!!s?.hasLiningOption);amt=o.lining??(s?.hasLiningOption?LR[s.id]||80:0);req=1;note=o.liningNote||''}
+  else{const x=opts.find(v=>v.label==name);if(x){on=true;amt=x.price;req=x.price>0?1:0;note=x.note||''}}
+  const nameField=i<PRESETS.length?`<b>${name}</b>`:`<input id="ar_${k}_${i}" placeholder="Other add-on name" value="${esc(name)}" style="${inp}" oninput="tgl('${k}',${i})">`;
+  h+=`<div style="border:1px solid #eadfca;border-radius:10px;padding:8px;margin-top:6px"><label style="display:flex;gap:8px;align-items:center">${i<PRESETS.length?`<input type="checkbox" id="ac_${k}_${i}" style="width:auto" ${on?'checked':''} onchange="tgl('${k}',${i})">`:''}${nameField}</label>
+  <div id="ap_${k}_${i}" class="${on?'':'hide'}"><select id="aq_${k}_${i}" onchange="tgl('${k}',${i})" style="margin-top:6px;${inp}" ${i==0?'disabled':''}><option value="1" ${req?'selected':''}>Extra amount required: Yes</option><option value="0" ${req?'':'selected'}>Extra amount required: No (free)</option></select>
+  <input id="am_${k}_${i}" type="number" min="0" placeholder="${i==0?'Amount ₹ if shop provides lining cloth (per piece)':'Amount ₹ (per piece)'}" value="${amt||''}" style="margin-top:6px;${inp}" class="${req?'':'hide'}">
+  <input id="an_${k}_${i}" placeholder="Requirement to show on slip (e.g. Customer to bring matching cloth)" value="${esc(note)}" style="margin-top:6px;${inp}"></div></div>`}
+ return h}
+function tgl(k,i){const nm=i>=PRESETS.length,c=$(`ac_${k}_${i}`),on=nm?$(`ar_${k}_${i}`).value.trim()!=='':c.checked;
+ $(`ap_${k}_${i}`).classList.toggle('hide',!on);$(`am_${k}_${i}`).classList.toggle('hide',$(`aq_${k}_${i}`).value!='1')}
+const fields=(k,v,o,s)=>`<input id="pn_${k}" placeholder="Product name (English)" value="${esc(v.name)}">
  <div class="row"><label class="muted">Price ₹<input id="pp_${k}" type="number" min="0" value="${v.price}"></label><label class="muted">Express extra ₹<input id="pu_${k}" type="number" min="0" value="${v.urgent}"></label></div>
- <label class="muted">Lining cloth charge ₹ (0 = lining not offered)<input id="pl_${k}" type="number" min="0" value="${v.lining}"></label>
- <label class="muted">Extra options, one per line as Name | Price (e.g. Fall attached | 40)<textarea id="po_${k}" rows="3" style="width:100%;padding:10px;border-radius:10px;border:1px solid #d9cdb8;font:inherit">${esc(v.opts)}</textarea></label>`;
+ <div style="margin-top:10px"><b>Add-ons</b> <span class="muted">(tick the ones this product needs)</span>${addonRows(k,o,s)}</div>`;
 function renderPrices(){
  const cats=`<select id="pc_new">${CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select>`;
- const mk=(id,s,o)=>`<div class="card">${s?'':'<span class="tag">Custom</span> '}${fields(id,{name:o.nameEn||s?.en.name,price:o.price??s?.price??0,urgent:o.urgentExtra??s?.urgentExtra??0,lining:o.lining??(s?(s.hasLiningOption?LR[id]||80:0):0),opts:optText(o.options)})}
-  <label class="muted" style="display:block;margin-top:6px"><input type="checkbox" id="pa_${id}" style="width:auto" ${o.active===false?'':'checked'}> Show on website</label>
+ const mk=(id,s,o)=>`<div class="card">${s?'':'<span class="tag">Custom</span> '}${fields(id,{name:o.nameEn||s?.en.name,price:o.price??s?.price??0,urgent:o.urgentExtra??s?.urgentExtra??0},o,s)}
+  <label class="muted" style="display:block;margin-top:8px"><input type="checkbox" id="pa_${id}" style="width:auto" ${o.active===false?'':'checked'}> Show on website</label>
   <div class="row"><button onclick="savePrice('${id}')">Save</button>${s?'<span></span>':`<button class="no" onclick="delProduct('${id}')">Delete</button>`}</div></div>`;
  const custom=Object.entries(svc).filter(([id,o])=>o.custom);
  $('list').innerHTML=`<div class="card"><h3 style="margin-top:0">＋ Add new product</h3>${cats}<div style="height:8px"></div>
-  ${fields('new',{name:'',price:0,urgent:150,lining:0,opts:''})}<input id="pt_new" placeholder="Telugu name (optional)" style="margin-top:8px"><input id="pd_new" placeholder="Short description (optional)" style="margin-top:8px"><button style="margin-top:8px" onclick="savePrice('new')">Add product</button></div>
+  ${fields('new',{name:'',price:0,urgent:150},{},null)}<input id="pt_new" placeholder="Telugu name (optional)" style="margin-top:8px"><input id="pd_new" placeholder="Short description (optional)" style="margin-top:8px"><button style="margin-top:8px" onclick="savePrice('new')">Add product</button></div>
   <div class="muted" style="margin:8px 0">Change anything and tap Save. The website updates for customers right away.</div>`+
   servicesData.map(s=>mk(s.id,s,svc[s.id]||{})).join('')+custom.map(([id,o])=>mk(id,null,o)).join('')}
-function parseOpts(t){return t.split('\n').map(l=>l.split('|')).map(([a,b])=>({label:(a||'').trim().slice(0,40),price:Number(b)})).filter(o=>o.label&&o.price>=0)}
-function savePrice(id){const n=$('pn_'+id).value.trim(),p=Number($('pp_'+id).value),u=Number($('pu_'+id).value),l=Number($('pl_'+id).value)||0;
+function savePrice(id){const n=$('pn_'+id).value.trim(),p=Number($('pp_'+id).value),u=Number($('pu_'+id).value);
  if(!n||!(p>=0)||!(u>=0))return alert('Enter a name and valid prices.');
- const data={nameEn:n,price:p,urgentExtra:u,lining:l,options:parseOpts($('po_'+id).value)};let ref;
+ const data={nameEn:n,price:p,urgentExtra:u,liningOn:false,lining:0,liningNote:'',options:[]};
+ for(let i=0;i<NR;i++){const nm=i>=PRESETS.length,name=nm?$(`ar_${id}_${i}`).value.trim():PRESETS[i],on=nm?name!=='':$(`ac_${id}_${i}`).checked;if(!on)continue;
+  const req=i==0||$(`aq_${id}_${i}`).value=='1',amt=req?Number($(`am_${id}_${i}`).value):0,note=$(`an_${id}_${i}`).value.trim().slice(0,80);
+  if(req&&!(amt>=0&&$(`am_${id}_${i}`).value!==''))return alert('Enter the amount for "'+name+'" (or choose No extra amount).');
+  if(i==0)Object.assign(data,{liningOn:true,lining:amt,liningNote:note});else data.options.push({label:name.slice(0,40),price:amt,note})}
+ let ref;
  if(id=='new'){const slug=n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)||'item';
   ref=SH_DB.collection('services').doc(slug+'-'+Math.random().toString(36).slice(2,5));
   Object.assign(data,{custom:true,active:true,category:$('pc_new').value,nameTe:$('pt_new').value.trim(),descEn:$('pd_new').value.trim()})}
