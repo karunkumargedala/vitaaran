@@ -1019,6 +1019,7 @@
         el.closest('label').classList.toggle('hidden', !isBlouse);
         if (!isBlouse) el.checked = false;
       });
+      renderCustomOptions(service);
       updateLiveSummary();
     }
 
@@ -1092,6 +1093,11 @@
           amount: 50
         });
       }
+
+      document.querySelectorAll('#customOptWrap input:checked').forEach(c => {
+        const pr = Number(c.dataset.price) || 0, t = `${c.dataset.label} (₹${pr} × ${qty})`;
+        items.push({ labelEn: t, labelTe: t, amount: pr * qty });
+      });
 
       if (deliverySpeed === 'urgent') {
         items.push({
@@ -1595,6 +1601,16 @@
 
     window.addEventListener('load', () => { setupQR(); setupVisitorCounter(); });
     renderReviews();
+    function renderCustomOptions(service) {
+      let w = document.getElementById('customOptWrap');
+      if (!w) {
+        const grid = document.getElementById('addonDoorstep').closest('label').parentElement;
+        w = document.createElement('div'); w.id = 'customOptWrap'; w.className = grid.className + ' mt-2';
+        grid.insertAdjacentElement('afterend', w);
+      }
+      w.innerHTML = (service.options || []).map(o => `<label class="flex items-center justify-between p-3 rounded-xl border border-silk-sand bg-white cursor-pointer hover:border-silk-maroon"><span class="flex items-center gap-2"><input type="checkbox" data-label="${esc(o.label)}" data-price="${Number(o.price) || 0}" onchange="updateLiveSummary()" /><span class="text-sm font-semibold">${esc(o.label)}</span></span><span class="text-xs font-bold text-silk-maroon">+₹${Number(o.price) || 0}</span></label>`).join('');
+    }
+
     function showBookingClosed(scroll = true) {
       const en = currentLang === 'en';
       let n = document.getElementById('bookingClosedNote');
@@ -1610,15 +1626,27 @@
     async function loadLiveSettings() {
       if (!window.SH_DB) return;
       try {
+        const hiddenIds = [];
         const [svc, bk] = await Promise.all([SH_DB.collection('services').get(), SH_DB.collection('settings').doc('booking').get()]);
         svc.forEach(d => {
-          const o = d.data(), x = servicesData.find(v => v.id === d.id); if (!x) return;
+          const o = d.data(); let x = servicesData.find(v => v.id === d.id);
+          if (!x && o.custom) {
+            const pr = Number(o.price) || 0;
+            x = { id: d.id, category: o.category || 'blouse', price: pr, urgentExtra: Number(o.urgentExtra) || 0, hasLiningOption: false,
+              en: { name: o.nameEn, desc: o.descEn || '', tag: `3 Days • ₹${pr}` }, te: { name: o.nameTe || o.nameEn, desc: o.descEn || '', tag: `3 రోజులు • ₹${pr}` } };
+            servicesData.push(x);
+          }
+          if (!x) return;
+          if (o.active === false) { hiddenIds.push(d.id); return; }
           if (typeof o.price === 'number') x.price = o.price;
           if (typeof o.urgentExtra === 'number') x.urgentExtra = o.urgentExtra;
           if (o.nameEn) x.en.name = o.nameEn;
           if (o.nameTe) x.te.name = o.nameTe;
+          if (typeof o.lining === 'number') { x.hasLiningOption = o.lining > 0; if (o.lining > 0) LINING_RATES[x.id] = o.lining; }
+          x.options = Array.isArray(o.options) ? o.options : [];
           ['en', 'te'].forEach(l => { if (x[l].tag) x[l].tag = x[l].tag.replace(/₹\d+/, '₹' + x.price); });
         });
+        for (let i = servicesData.length - 1; i >= 0; i--) if (hiddenIds.includes(servicesData[i].id)) servicesData.splice(i, 1);
         renderServices(); populateGarmentDropdown(); handleGarmentChange();
         if (bk.exists && bk.data().open === false) {
           window.BOOKING_CLOSED = true; window.BOOKING_MSG = bk.data().message || '';
