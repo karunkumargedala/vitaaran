@@ -1540,7 +1540,8 @@
           const v = d.data();
           box.innerHTML = `<span class="text-silk-maroon text-base">${esc(({ New: 'Pending confirmation', Accepted: 'Order accepted', Rejected: 'Not accepted' })[v.status] || v.status)}</span>` +
             (v.ready ? `<br><span class="text-silk-muted font-medium">${en ? 'Ready by' : 'సిద్ధమయ్యే తేదీ'}: ${esc(v.ready)}</span>` : '') +
-            (v.note ? `<br><span class="text-silk-muted font-medium">${esc(v.note)}</span>` : '');
+            (v.note ? `<br><span class="text-silk-muted font-medium">${esc(v.note)}</span>` : '') +
+            (v.handover ? `<br><span class="text-silk-muted font-medium">${v.handover.mode === 'door' ? (en ? 'Door delivery' : 'డోర్ డెలివరీ') : (en ? 'Collected from shop' : 'షాప్ నుండి తీసుకున్నారు')} • ${v.handover.payMethod === 'online' ? (en ? 'Paid online' : 'ఆన్‌లైన్ చెల్లింపు') : (en ? 'Paid in cash' : 'నగదు చెల్లింపు')} ₹${esc(v.handover.paidAmount)}</span>` : '');
           return;
         }
         const res = await fetch(ORDER_SHEET_CSV_URL + (ORDER_SHEET_CSV_URL.includes('?') ? '&' : '?') + 't=' + Date.now());
