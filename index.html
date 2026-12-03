@@ -7,7 +7,7 @@
   <meta name="description" content="Vitaaran Stitch House by Master Tailor Venkata Lakshmi (15+ years) in Drivers Colony, Gokavaram. Maggam & bridal blouses, salwar suits, lehengas, saree fall and alterations. Open 7 days." />
   <meta name="theme-color" content="#5C1628" />
   <link rel="canonical" href="https://vitaaran.in/" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235C1628'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Georgia,serif' font-weight='700' fill='%23C59B3B' text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235C1628'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Georgia,serif' font-weight='700' fill='%23C59B3B' text-anchor='middle'%3EVS%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vitaaran Stitch House" />
   <meta property="og:title" content="Vitaaran Stitch House | Bespoke Ladies Tailoring, Gokavaram" />
@@ -121,9 +121,7 @@
   <header class="sticky top-0 z-40 bg-silk-ivory/95 backdrop-blur-md border-b border-silk-sand">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-silk-maroon border border-silk-gold/60 flex items-center justify-center text-silk-gold font-serif text-xl font-bold shadow-sm">
-          SH
-        </div>
+        <div class="w-10 h-10 rounded-xl bg-silk-maroon border border-silk-gold/60 flex items-center justify-center text-silk-gold font-serif text-xl font-bold shadow-sm">VS</div>
         <div>
           <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-silk-maroon block leading-none">Vitaaran Stitch House</span>
           <span class="text-[11px] uppercase tracking-[0.18em] text-silk-muted font-medium" data-i18n="brandSub">By Venkata Lakshmi</span>
@@ -517,9 +515,7 @@
       <div class="grid md:grid-cols-12 gap-8 pb-12 border-b border-white/15">
         <div class="md:col-span-5 space-y-4">
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-silk-maroon border border-silk-gold flex items-center justify-center text-silk-gold font-serif text-2xl font-bold">
-              SH
-            </div>
+            <div class="w-11 h-11 rounded-xl bg-silk-maroon border border-silk-gold flex items-center justify-center text-silk-gold font-serif text-2xl font-bold">VS</div>
             <div>
               <h3 class="font-serif text-2xl font-bold text-silk-ivory">Vitaaran Stitch House</h3>
               <p class="text-xs text-silk-goldLight tracking-wider uppercase" data-i18n="footerTagline">Elegance in Every Stitch • By Venkata Lakshmi</p>
@@ -566,6 +562,7 @@
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-silk-ivory/65">
         <span>© 2026 Vitaaran Stitch House • Master Tailor Venkata Lakshmi. All rights reserved.</span>
+        <span><a href="privacy.html" class="underline">Privacy Policy</a> • <a href="terms.html" class="underline">Terms</a></span>
         <span id="visitorBox" class="hidden"><span aria-hidden="true">👁</span> <strong id="visitorCount"></strong> <span data-i18n="visitorsLbl">visitors</span></span>
         <span>Drivers Colony, Gokavaram • 533286</span>
       </div>
@@ -589,9 +586,7 @@
         <!-- Receipt Header -->
         <div class="bg-silk-maroon text-silk-ivory p-5 sm:p-6">
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-silk-deep border border-silk-gold flex items-center justify-center text-silk-gold font-serif text-xl font-bold shrink-0">
-              SH
-            </div>
+            <div class="w-11 h-11 rounded-xl bg-silk-deep border border-silk-gold flex items-center justify-center text-silk-gold font-serif text-xl font-bold shrink-0">VS</div>
             <div>
               <span class="text-[10px] uppercase tracking-[0.2em] text-silk-goldLight font-bold block" data-i18n="slipBadge">Customer Estimate Slip</span>
               <h3 class="font-serif text-2xl font-bold leading-tight">Vitaaran Stitch House</h3>
@@ -1440,6 +1435,8 @@
     const SITE_URL = 'https://vitaaran.in/';
     // Real customer reviews only: { name: 'Sravani', text: 'Blouse fitted perfectly.', stars: 5 }
     const REVIEWS = [];
+    // Email alert to the owner (free at emailjs.com). Leave '' to turn off.
+    const EMAILJS = { serviceId: '', templateId: '', publicKey: '' };
     const GOOGLE_REVIEW_URL = ''; // paste your Google review link here
     // Published Google Sheet CSV (columns: slip,status,ready_date,note). Leave '' to use WhatsApp only.
     const ORDER_SHEET_CSV_URL = '';
@@ -1467,11 +1464,12 @@
     const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     function renderReviews() {
-      if (GOOGLE_REVIEW_URL) {
+      const gUrl = window.GOOGLE_REVIEW_LINK || GOOGLE_REVIEW_URL;
+      if (gUrl) {
         const b = document.getElementById('googleReviewBtn');
-        b.href = GOOGLE_REVIEW_URL; b.classList.remove('hidden');
+        b.href = gUrl; b.classList.remove('hidden');
       }
-      if (!REVIEWS.length && !GOOGLE_REVIEW_URL) return;
+      if (!REVIEWS.length && !gUrl) return;
       document.getElementById('reviews').classList.remove('hidden');
       document.getElementById('reviewsGrid').innerHTML = REVIEWS.map(r => `
         <figure class="bg-white rounded-2xl p-5 zari-border shadow-card">
@@ -1508,7 +1506,20 @@
       return rows;
     }
 
+    function emailOwner() {
+      if (!EMAILJS.publicKey || !latestSlipData || latestSlipData.emailed) return;
+      latestSlipData.emailed = true;
+      const { est, refNo } = latestSlipData;
+      fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ service_id: EMAILJS.serviceId, template_id: EMAILJS.templateId, user_id: EMAILJS.publicKey,
+          template_params: { slip: refNo, name: est.custName, phone: est.custPhone || '-', total: est.total, delivery: String(est.deliverySpeed || ''),
+            notes: est.custNotes || '-', items: est.items.map(i => `${i.labelEn}: ₹${i.amount}`).join('\n') } })
+      }).catch(() => {});
+    }
+
     function saveOrder() {
+      emailOwner();
       if (!window.SH_DB || !latestSlipData) return;
       const { est, refNo } = latestSlipData, ts = firebase.firestore.FieldValue.serverTimestamp();
       const b = SH_DB.batch();
@@ -1666,6 +1677,18 @@
       } catch (e) { /* use default prices */ }
     }
 
+    async function loadReviews() {
+      if (!window.SH_DB) return;
+      try {
+        const [rv, st] = await Promise.all([SH_DB.collection('reviews').get(), SH_DB.collection('settings').doc('site').get()]);
+        const list = []; rv.forEach(d => list.push(d.data()));
+        list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)).forEach(r => REVIEWS.push(r));
+        if (st.exists && st.data().googleReview) window.GOOGLE_REVIEW_LINK = st.data().googleReview;
+        renderReviews();
+      } catch (e) { /* reviews unavailable */ }
+    }
+
+    window.addEventListener('load', loadReviews);
     window.addEventListener('load', loadLiveSettings);
     window.addEventListener('load', setupOrderStatus);
     showFestivalNotice();
