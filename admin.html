@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Stitch House Admin</title>
+<meta name="robots" content="noindex,nofollow"><title>Vitaaran Stitch House Admin</title>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="services.js"></script>
 <script defer src="firebase-config.js"></script>
 <style>
 :root{--m:#5C1628;--g:#C59B3B;--bg:#FAF6F0;--ink:#2a1a1f}*{box-sizing:border-box}
@@ -15,45 +16,66 @@ button{background:var(--m);color:#fff;border:0;font-weight:700;cursor:pointer}bu
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .stat{background:#fff;border:1px solid #e6dccb;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:22px;color:var(--m)}
 .tag{display:inline-block;background:#f3e7c9;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}.muted{color:#7a6a6e;font-size:13px}
-a{color:var(--m);font-weight:600}.hide{display:none}#msg{color:#b00020;font-size:13px;margin-top:8px}
+a{color:var(--m);font-weight:600}.hide{display:none}.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.tabs button{width:auto;white-space:nowrap;background:#fff;color:var(--m);border:1px solid var(--m)}.tabs button.on{background:var(--m);color:#fff}.ok{background:#1a7f4b}.no{background:#b00020}#msg{color:#b00020;font-size:13px;margin-top:8px}
 </style></head><body>
-<header><b>Stitch House · Admin</b><button id="out" class="alt hide" style="width:auto;padding:6px 12px">Logout</button></header>
+<header><b>Vitaaran Stitch House · Admin</b><button id="out" class="alt hide" style="width:auto;padding:6px 12px">Logout</button></header>
 <main>
 <div id="login" class="card"><h3 style="margin-top:0">Owner login</h3>
 <input id="em" type="email" placeholder="Email" autocomplete="username"><div style="height:8px"></div>
 <input id="pw" type="password" placeholder="Password" autocomplete="current-password"><div style="height:8px"></div>
 <button id="inBtn">Login</button><div id="msg"></div></div>
 <div id="app" class="hide">
-<div class="stats"><div class="stat"><b id="sNew">0</b>New</div><div class="stat"><b id="sWip">0</b>In progress</div><div class="stat"><b id="sReady">0</b>Ready</div><div class="stat"><b id="sToday">0</b>Today</div></div>
-<div class="row" style="margin:0 0 12px"><select id="flt"><option value="">All orders</option><option>New</option><option>Cutting</option><option>Stitching</option><option>Ready for pickup</option><option>Delivered</option></select><button class="alt" id="csv">Export CSV</button></div>
-<div id="list"></div></div>
+<div class="stats"><div class="stat"><b id="sNew">0</b>Pending</div><div class="stat"><b id="sWip">0</b>In progress</div><div class="stat"><b id="sReady">0</b>Ready</div><div class="stat"><b id="sToday">0</b>Today</div></div>
+<div class="tabs" id="tabs"></div><div id="list"></div></div>
 </main>
 <script>
-const ST=['New','Cutting','Stitching','Ready for pickup','Delivered'];let orders=[];
+const WORK=['Accepted','Cutting','Stitching','Ready for pickup','Delivered'];let orders=[],tab='pending',svc={},booking={open:true,message:''};
 const $=id=>document.getElementById(id),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TABS=[['pending','Pending'],['all','All Orders'],['rejected','Rejected'],['prices','Prices'],['settings','Settings']];
 window.addEventListener('load',()=>{
  if(!window.SH_AUTH){$('msg').textContent='Firebase is not set up yet. Fill in firebase-config.js first.';return}
  $('inBtn').onclick=()=>SH_AUTH.signInWithEmailAndPassword($('em').value.trim(),$('pw').value).catch(()=>$('msg').textContent='Wrong email or password.');
- $('out').onclick=()=>SH_AUTH.signOut();$('flt').onchange=render;$('csv').onclick=exportCSV;
+ $('out').onclick=()=>SH_AUTH.signOut();
  SH_AUTH.onAuthStateChanged(u=>{$('login').classList.toggle('hide',!!u);$('app').classList.toggle('hide',!u);$('out').classList.toggle('hide',!u);
-  if(u)SH_DB.collection('orders').orderBy('createdAt','desc').limit(300).onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));render()},e=>$('list').innerHTML='<div class="card">Access denied. Check the owner email in firestore.rules.</div>')});
+  if(!u)return;
+  SH_DB.collection('orders').orderBy('createdAt','desc').limit(300).onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>$('list').innerHTML='<div class="card">Access denied. Check the owner email in firestore.rules.</div>');
+  SH_DB.collection('services').onSnapshot(s=>{svc={};s.forEach(d=>svc[d.id]=d.data());if(tab=='prices')render()});
+  SH_DB.collection('settings').doc('booking').onSnapshot(d=>{if(d.exists)booking=d.data();if(tab=='settings')render()});
+ });
 });
+const pend=o=>o.status=='New',rej=o=>o.status=='Rejected';
 function render(){
- const f=$('flt').value,t=new Date().toDateString(),day=o=>o.createdAt&&o.createdAt.toDate().toDateString();
- $('sNew').textContent=orders.filter(o=>o.status=='New').length;$('sWip').textContent=orders.filter(o=>['Cutting','Stitching'].includes(o.status)).length;
+ const t=new Date().toDateString(),day=o=>o.createdAt&&o.createdAt.toDate().toDateString();
+ $('sNew').textContent=orders.filter(pend).length;$('sWip').textContent=orders.filter(o=>['Cutting','Stitching'].includes(o.status)).length;
  $('sReady').textContent=orders.filter(o=>o.status=='Ready for pickup').length;$('sToday').textContent=orders.filter(o=>day(o)==t).length;
- const wa=p=>'91'+String(p).replace(/\D/g,'').slice(-10);
- $('list').innerHTML=orders.filter(o=>!f||o.status==f).map(o=>{let it='';try{it=JSON.parse(o.items).map(i=>typeof i=='object'?Object.values(i).join(' · '):i).join('<br>')}catch(e){it=esc(o.items)}
- return `<div class="card"><div style="display:flex;justify-content:space-between"><b>${esc(o.id)}</b><span class="tag">${esc(o.status)}</span></div>
+ $('tabs').innerHTML=TABS.map(([k,l])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';render()">${l}${k=='pending'&&orders.filter(pend).length?' ('+orders.filter(pend).length+')':''}</button>`).join('');
+ if(tab=='prices')return renderPrices();if(tab=='settings')return renderSettings();
+ const list=orders.filter(tab=='pending'?pend:tab=='rejected'?rej:o=>!pend(o)&&!rej(o));
+ $('list').innerHTML=list.map(card).join('')||`<div class="card muted">${tab=='pending'?'No pending orders.':'Nothing here yet.'}</div>`;
+}
+function card(o){const wa=p=>'91'+String(p).replace(/\D/g,'').slice(-10),id=esc(o.id);let it='';
+ try{it=JSON.parse(o.items).map(i=>typeof i=='object'?Object.values(i).join(' · '):i).join('<br>')}catch(e){it=esc(o.items)}
+ const top=`<div style="display:flex;justify-content:space-between"><b>${id}</b><span class="tag">${esc(o.status)}</span></div>
  <div style="margin:6px 0"><b>${esc(o.name)}</b> · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a> · <a target="_blank" href="https://wa.me/${wa(o.phone)}">WhatsApp</a></div>
  <div class="muted">${it}</div>${o.notes?`<div class="muted">Note: ${esc(o.notes)}</div>`:''}
- <div style="margin-top:6px"><b>₹${esc(o.total)}</b> · <span class="muted">${esc(o.delivery||'')} · ${o.createdAt?o.createdAt.toDate().toLocaleString('en-IN'):''}</span></div>
- <div class="row"><select id="s_${esc(o.id)}">${ST.map(s=>`<option ${s==o.status?'selected':''}>${s}</option>`).join('')}</select><input id="d_${esc(o.id)}" placeholder="Ready date" value="${esc(o.ready||'')}"></div>
- <input id="n_${esc(o.id)}" placeholder="Message to customer (optional)" value="${esc(o.msg||'')}" style="margin-top:8px"><button style="margin-top:8px" onclick="save('${esc(o.id)}')">Save update</button></div>`}).join('')||'<div class="card muted">No orders yet.</div>';
-}
-function save(id){const g=k=>$(k+'_'+id).value.trim(),status=g('s'),ready=g('d'),msg=g('n'),b=SH_DB.batch();
- b.update(SH_DB.collection('orders').doc(id),{status,ready,msg});b.set(SH_DB.collection('status').doc(id),{status,ready,note:msg});
- b.commit().then(()=>alert('Saved. The customer can now see this status.')).catch(e=>alert('Could not save: '+e.message))}
-function exportCSV(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',r=[['Slip','Name','Phone','Total','Status','Date']].concat(orders.map(o=>[o.id,o.name,o.phone,o.total,o.status,o.createdAt?o.createdAt.toDate().toISOString():'']));
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.map(x=>x.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='stitch-house-orders.csv';a.click()}
+ <div style="margin-top:6px"><b>₹${esc(o.total)}</b> · <span class="muted">${esc(o.delivery||'')} · ${o.createdAt?o.createdAt.toDate().toLocaleString('en-IN'):''}</span></div>`;
+ if(pend(o)||rej(o))return `<div class="card">${top}<div class="row"><button class="ok" onclick="decide('${id}',true)">Accept</button>${rej(o)?'':`<button class="no" onclick="decide('${id}',false)">Reject</button>`}</div></div>`;
+ return `<div class="card">${top}<div class="row"><select id="s_${id}">${WORK.map(s=>`<option ${s==o.status?'selected':''}>${s}</option>`).join('')}</select><input id="d_${id}" placeholder="Ready date" value="${esc(o.ready||'')}"></div>
+ <input id="n_${id}" placeholder="Message to customer (optional)" value="${esc(o.msg||'')}" style="margin-top:8px"><button style="margin-top:8px" onclick="save('${id}')">Save update</button></div>`}
+function write(id,status,ready,msg){const b=SH_DB.batch();b.update(SH_DB.collection('orders').doc(id),{status,ready,msg});b.set(SH_DB.collection('status').doc(id),{status,ready,note:msg});return b.commit()}
+function decide(id,yes){let msg='';if(!yes){msg=prompt('Reason for rejecting (the customer will see this). Leave blank for none.');if(msg===null)return}
+ write(id,yes?'Accepted':'Rejected','',msg).catch(e=>alert('Could not save: '+e.message))}
+function save(id){const g=k=>$(k+'_'+id).value.trim();write(id,g('s'),g('d'),g('n')).then(()=>alert('Saved. The customer can now see this status.')).catch(e=>alert('Could not save: '+e.message))}
+function renderPrices(){$('list').innerHTML='<div class="muted" style="margin-bottom:8px">Change a name or price and tap Save. The website updates for customers right away.</div>'+servicesData.map(s=>{const o=svc[s.id]||{};
+ return `<div class="card"><input id="pn_${s.id}" value="${esc(o.nameEn||s.en.name)}" aria-label="Name"><div class="row"><label class="muted">Price ₹<input id="pp_${s.id}" type="number" min="0" value="${o.price??s.price}"></label><label class="muted">Express extra ₹<input id="pu_${s.id}" type="number" min="0" value="${o.urgentExtra??s.urgentExtra}"></label></div>
+ <button style="margin-top:8px" onclick="savePrice('${s.id}')">Save</button></div>`}).join('')}
+function savePrice(id){const n=$('pn_'+id).value.trim(),p=Number($('pp_'+id).value),u=Number($('pu_'+id).value);
+ if(!n||!(p>=0)||!(u>=0))return alert('Enter a name and valid prices.');
+ SH_DB.collection('services').doc(id).set({nameEn:n,price:p,urgentExtra:u},{merge:true}).then(()=>alert('Saved.')).catch(e=>alert('Could not save: '+e.message))}
+function renderSettings(){const on=booking.open!==false;
+ $('list').innerHTML=`<div class="card"><h3 style="margin-top:0">Book Slot is <span class="tag" style="background:${on?'#cdebd9':'#f6cdd2'}">${on?'ON':'OFF'}</span></h3>
+ <p class="muted">Turn OFF when you are too busy. Customers can still see prices but cannot place orders.</p>
+ <input id="bm" placeholder="Message to customers (optional), e.g. Back on 15 Jan" value="${esc(booking.message||'')}">
+ <button class="${on?'no':'ok'}" style="margin-top:8px" onclick="setBooking(${!on})">${on?'Pause bookings':'Resume bookings'}</button></div>`}
+function setBooking(open){SH_DB.collection('settings').doc('booking').set({open,message:$('bm').value.trim()}).catch(e=>alert('Could not save: '+e.message))}
 </script></body></html>
