@@ -23,6 +23,7 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="services.js"></script>
+  <script src="site-config.js"></script>
   <script defer src="firebase-config.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -562,6 +563,7 @@
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-silk-ivory/65">
         <span>© 2026 Vitaaran Stitch House • Master Tailor Venkata Lakshmi. All rights reserved.</span>
+        <span><a href="privacy.html" class="underline">Privacy Policy</a> · <a href="terms.html" class="underline">Terms</a></span>
         <span><a href="privacy.html" class="underline">Privacy Policy</a> • <a href="terms.html" class="underline">Terms</a></span>
         <span id="visitorBox" class="hidden"><span aria-hidden="true">👁</span> <strong id="visitorCount"></strong> <span data-i18n="visitorsLbl">visitors</span></span>
         <span>Drivers Colony, Gokavaram • 533286</span>
@@ -1434,10 +1436,9 @@
     // ===== Settings you can edit =====
     const SITE_URL = 'https://vitaaran.in/';
     // Real customer reviews only: { name: 'Sravani', text: 'Blouse fitted perfectly.', stars: 5 }
-    const REVIEWS = [];
+    // REVIEWS, GOOGLE_REVIEW_URL and EMAILJS_CONFIG now live in site-config.js
     // Email alert to the owner (free at emailjs.com). Leave '' to turn off.
     const EMAILJS = { serviceId: '', templateId: '', publicKey: '' };
-    const GOOGLE_REVIEW_URL = ''; // paste your Google review link here
     // Published Google Sheet CSV (columns: slip,status,ready_date,note). Leave '' to use WhatsApp only.
     const ORDER_SHEET_CSV_URL = '';
     const FESTIVAL_NOTICE = {
@@ -1519,7 +1520,7 @@
     }
 
     // Free email alert for new orders via EmailJS (emailjs.com). Leave empty to turn off.
-    const EMAILJS_CONFIG = { publicKey: '', serviceId: '', templateId: '' };
+    const EMAILJS_CONFIG = Object.assign({ publicKey: '', serviceId: '', templateId: '' }, window.SITE_EMAILJS || {});
     function sendOwnerEmail(est, refNo) {
       const c = EMAILJS_CONFIG;
       if (!c.publicKey || !c.serviceId || !c.templateId || window._emailedSlip === refNo) return;
